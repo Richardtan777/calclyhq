@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calcly HQ — Free Loan, Percentage, Unit &amp; Date Calculators</title>
+<meta name="description" content="Free, fast, no-sign-up calculators. Work out loan instalments, percentages, unit conversions and date differences in seconds — directly in your browser.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#12181f;--dim:#5f6b7a;--line:#e4e8ee;--acc:#0a66ff;--acc2:#00a878;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:min(960px,100%);margin:0 auto;padding:0 18px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.2px}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#0a66ff,#00a878);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+nav{display:flex;gap:16px;font-size:13.5px;overflow-x:auto}
+nav a{color:var(--dim);white-space:nowrap}nav a:hover{color:var(--ink)}
+.hero{padding:34px 0 22px;text-align:center}
+.hero h1{font-size:clamp(24px,4.2vw,36px);line-height:1.25;margin:0 0 10px;letter-spacing:-.6px}
+.hero p{margin:0 auto;max-width:600px;color:var(--dim)}
+.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--dim)}
+.stats i{width:6px;height:6px;border-radius:50%;background:var(--acc2);display:inline-block;margin-right:5px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+.tool h2{font-size:18px;margin:0 0 4px}
+.tool .sub{font-size:13px;color:var(--dim);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;font-weight:500}
+input,select{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 12px;font-size:15px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(10,102,255,.12)}
+.out{margin-top:16px;background:#f3f7ff;border:1px solid #d8e4ff;border-radius:11px;padding:14px 16px;min-height:52px}
+.out .big{font-size:26px;font-weight:700;color:var(--acc)}
+.out .big small{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px}
+.out .rows{margin-top:10px;display:grid;gap:6px}
+.out .row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--dim)}
+.out .row span:last-child{color:var(--ink);font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{background:#f2f4f7;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.ad{border:1px dashed #d6dce5;border-radius:12px;padding:16px;text-align:center;color:#9aa5b4;font-size:12px;margin:18px 0;background:#fbfcfd}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 20px 20px;margin:16px 0}
+.faq h2{font-size:17px;margin:16px 0 4px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq details:last-child{border-bottom:none}
+.faq summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";display:inline-block;width:16px;color:var(--acc);font-weight:700}
+.faq details[open] summary::before{content:"−"}
+.faq p{font-size:13.5px;color:var(--dim);margin:8px 0 0}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 40px;color:var(--dim);font-size:12.5px}
+footer .fl{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.note{font-size:12px;color:#9aa5b4;line-height:1.8}
+@media(max-width:560px){nav{gap:12px;font-size:13px}.tool{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{padding:26px 0 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="#loan">Loan</a><a href="#percent">Percent</a><a href="#convert">Convert</a><a href="#date">Dates</a><a href="#faq">FAQ</a></nav>
+</div></div></header>
+<main class="wrap">
+
+<section class="hero">
+  <h1>Calculators that just work.</h1>
+  <p>Loans, percentages, units and dates — done in seconds. No account, no downloads, nothing leaves your browser.</p>
+  <div class="stats"><span><i></i>No sign-up</span><span><i></i>Works on any phone</span><span><i></i>Free forever</span></div>
+</section>
+
+<section class="tool" id="loan">
+  <h2>Loan &amp; Instalment Calculator</h2>
+  <p class="sub">See the real monthly payment, total interest and what it costs over the whole term.</p>
+  <div class="grid">
+    <div><label>Loan amount</label><input id="lAmt" type="number" inputmode="decimal" value="30000"></div>
+    <div><label>Interest rate (% per year)</label><input id="lRate" type="number" inputmode="decimal" step="0.01" value="4.5"></div>
+    <div><label>Term (years)</label><input id="lYears" type="number" inputmode="decimal" step="0.5" value="7"></div>
+    <div><label>Payment type</label><select id="lType"><option value="amort">Reducing balance (standard)</option><option value="flat">Flat rate</option></select></div>
+  </div>
+  <div class="out">
+    <div class="big" id="lOut">—<small>/ month</small></div>
+    <div class="rows">
+      <div class="row"><span>Total repaid</span><span id="lTotal">—</span></div>
+      <div class="row"><span>Total interest</span><span id="lInt">—</span></div>
+      <div class="row"><span>Number of payments</span><span id="lN">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="percent">
+  <h2>Percentage Calculator</h2>
+  <p class="sub">Three of the most common percentage questions, one place.</p>
+  <div class="seg"><button class="on" data-pm="0">What is X% of Y?</button><button data-pm="1">X is what % of Y?</button><button data-pm="2">% change</button></div>
+  <div class="grid">
+    <div><label id="pA">Percentage (%)</label><input id="pX" type="number" inputmode="decimal" value="15"></div>
+    <div><label id="pB">Of value</label><input id="pY" type="number" inputmode="decimal" value="240"></div>
+  </div>
+  <div class="out"><div class="big" id="pOut">—</div></div>
+</section>
+
+<section class="tool" id="convert">
+  <h2>Unit Converter</h2>
+  <p class="sub">Length, weight, temperature and volume — converted instantly as you type.</p>
+  <div class="seg"><button class="on" data-um="length">Length</button><button data-um="weight">Weight</button><button data-um="volume">Volume</button><button data-um="temp">Temperature</button></div>
+  <div class="grid">
+    <div><label>From</label><input id="cVal" type="number" inputmode="decimal" value="1"><select id="cFrom" style="margin-top:8px"></select></div>
+    <div><label>To</label><input id="cOut" type="number" readonly><select id="cTo" style="margin-top:8px"></select></div>
+  </div>
+  <div class="out"><div class="big" id="cBig">—</div></div>
+</section>
+
+<section class="tool" id="date">
+  <h2>Date Calculator</h2>
+  <p class="sub">How many days between two dates, or what date it will be after N days.</p>
+  <div class="grid">
+    <div><label>Start date</label><input id="dA" type="date"></div>
+    <div><label>End date</label><input id="dB" type="date"></div>
+    <div><label>Add / subtract days</label><input id="dN" type="number" inputmode="numeric" value="30"><select id="dDir" style="margin-top:8px"><option value="1">Add</option><option value="-1">Subtract</option></select></div>
+  </div>
+  <div class="out">
+    <div class="big" id="dOut">—<small>days</small></div>
+    <div class="rows">
+      <div class="row"><span>Resulting date</span><span id="dRes">—</span></div>
+      <div class="row"><span>Includes weekends &amp; holidays</span><span>Yes</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="faq" id="faq">
+  <h2 style="margin-top:14px">Frequently asked</h2>
+  <details open><summary>Are these calculators free?</summary><p>Yes. Every tool on Calcly HQ is free to use, with no account and no usage limit. The site is supported by advertising.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. Every calculation runs inside your browser. The numbers you type never leave your device.</p></details>
+  <details><summary>What is the difference between reducing balance and flat rate?</summary><p>Reducing balance charges interest on the outstanding balance, so interest falls as you repay. Flat rate charges interest on the original amount for the whole term, which makes the effective cost higher — a flat 4% can feel like roughly 7–8% on a reducing balance basis.</p></details>
+  <details><summary>Can I use this on a phone?</summary><p>Yes. The layout adapts to any screen, and you can add it to your home screen for one-tap access.</p></details>
+  <details><summary>Do the results include fees or taxes?</summary><p>No. Results cover principal and interest only. Bank fees, stamp duty and insurance are excluded — always confirm the final figure with your lender.</p></details>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Privacy</h2>
+  <p class="note" style="margin-top:10px">Calcly HQ does not collect the values you enter. Calculations run locally in your browser. We use cookies only for advertising and basic, aggregated traffic measurement. Advertising partners may use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in your browser or ad settings. Contact: hello@calclyhq.com</p>
+</section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="#loan">Loan</a><a href="#percent">Percent</a><a href="#convert">Convert</a><a href="#date">Dates</a><a href="#faq">FAQ</a></div><div class="note">© 2026 Calcly HQ. Results are estimates for guidance only and are not financial advice. Always confirm figures with your bank or lender.</div></div></footer>
+<script>
+function $(id){return document.getElementById(id);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function fmt(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});}
+function loan(){var P=n($('lAmt')),r=n($('lRate'))/100,yrs=n($('lYears')),type=$('lType').value;var N=Math.round(yrs*12);if(N<=0||P<=0){$('lOut').innerHTML='—<small>/ month</small>';$('lTotal').textContent='—';$('lInt').textContent='—';$('lN').textContent='—';return;}var M,total;if(type==='flat'){var fi=P*r*yrs;total=P+fi;M=total/N;}else{var i=r/12;if(i===0){M=P/N;}else{M=P*i/(1-Math.pow(1+i,-N));}total=M*N;}$('lOut').innerHTML='<span>'+fmt(M)+'</span><small>/ month</small>';$('lTotal').textContent=fmt(total);$('lInt').textContent=fmt(total-P);$('lN').textContent=N+' payments';}
+['lAmt','lRate','lYears','lType'].forEach(function(id){$(id).addEventListener('input',loan);$(id).addEventListener('change',loan);});
+var pmode=0,pLabels=[['Percentage (%)','Of value'],['Value (X)','Total (Y)'],['Old value','New value']];
+function setPmode(m){pmode=m;document.querySelectorAll('[data-pm]').forEach(function(b){b.classList.toggle('on',+b.dataset.pm===m);});$('pA').textContent=pLabels[m][0];$('pB').textContent=pLabels[m][1];pct();}
+function pct(){var x=n($('pX')),y=n($('pY')),out='—';if(pmode===0)out=fmt(x/100*y);else if(pmode===1)out=(y===0?'—':fmt(x/y*100));else out=(x===0?'—':fmt((y-x)/x*100));if(pmode!==0)out+=' %';$('pOut').textContent=out;}
+document.querySelectorAll('[data-pm]').forEach(function(b){b.addEventListener('click',function(){setPmode(+b.dataset.pm);});});
+['pX','pY'].forEach(function(id){$(id).addEventListener('input',pct);});
+var UNITS={length:{m:1,km:1000,cm:0.01,mm:0.001,inch:0.0254,ft:0.3048,yd:0.9144,mile:1609.344},weight:{kg:1,g:0.001,mg:0.000001,t:1000,lb:0.45359237,oz:0.0283495231},volume:{l:1,ml:0.001,m3:1000,gallon_us:3.785411784,quart_us:0.946352946,cup_us:0.2365882365,floz_us:0.0295735296}};
+var umode='length';
+function fillUnits(){var from=$('cFrom'),to=$('cTo');from.innerHTML='';to.innerHTML='';if(umode==='temp'){['C','F','K'].forEach(function(u){from.add(new Option(u,u));to.add(new Option(u,u));});to.value='F';}else{var o=UNITS[umode];Object.keys(o).forEach(function(u){from.add(new Option(u,u));to.add(new Option(u,u));});to.value=(umode==='length'?'cm':(umode==='weight'?'lb':'ml'));}convert();}
+function setUmode(m){umode=m;document.querySelectorAll('[data-um]').forEach(function(b){b.classList.toggle('on',b.dataset.um===m);});fillUnits();}
+function convert(){var v=n($('cVal')),f=$('cFrom').value,t=$('cTo').value,r=0;if(umode==='temp'){var c=f==='C'?v:f==='F'?(v-32)*5/9:v-273.15;r=t==='C'?c:t==='F'?c*9/5+32:c+273.15;}else{var o=UNITS[umode];r=v*o[f]/o[t];}$('cOut').value=isFinite(r)?+(r.toFixed(6)):'';$('cBig').innerHTML=fmt(r,isFinite(r)&&Math.abs(r)>=1?2:6)+' <small style="font-size:13px;font-weight:500;color:#5f6b7a">'+t+'</small>';}
+['cVal','cFrom','cTo'].forEach(function(id){$(id).addEventListener('input',convert);$(id).addEventListener('change',convert);});
+document.querySelectorAll('[data-um]').forEach(function(b){b.addEventListener('click',function(){setUmode(b.dataset.um);});});
+function iso(d){return d.toISOString().slice(0,10);}
+function dateCalc(){var A=$('dA').value,B=$('dB').value,off=n($('dN'))*($('dDir').value==='1'?1:-1);if(A&&B){var a=new Date(A+'T00:00:00'),b=new Date(B+'T00:00:00');var days=Math.round((b-a)/86400000);$('dOut').innerHTML='<span>'+days+'</span><small> days</small>';}if(A){var base=new Date(A+'T00:00:00');base.setDate(base.getDate()+off);$('dRes').textContent=base.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});}}
+['dA','dB','dN','dDir'].forEach(function(id){$(id).addEventListener('input',dateCalc);$(id).addEventListener('change',dateCalc);});
+(function(){var t=new Date();$('dA').value=iso(t);$('dB').value=iso(new Date(t.getTime()+86400000*30));setPmode(0);setUmode('length');loan();dateCalc();})();
+</script>
+</body>
+</html>
