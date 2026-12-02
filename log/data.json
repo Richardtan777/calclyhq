@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-02 21:10",
+  "entries": [
+    {
+      "date": "2026-12-02",
+      "title": "站点上线 + AdSense 审核已递交",
+      "status": "进行中",
+      "statusClass": "w",
+      "summary": "域名、建站、部署、AdSense 打通全部完成，站点已进入 Google 审核队列。",
+      "done": [
+        "域名 calclyhq.com 在 Porkbun 买下，$11.81/年，到期 2027-12-01，已锁定 + 隐私保护",
+        "DNS 改到 GitHub Pages：根域 ALIAS + www CNAME，两条都生效",
+        "站点上线：https 200、www 200、/ads.txt 200 且内容正确",
+        "AdSense 从「YouTube 专用账号」升级成完整账号，Sites / Ads 菜单出现",
+        "ads.txt 验证通过，站点显示「Thanks for connecting the site」",
+        "已点 Request review —— 递交时间 02 Dec 2026 08:34",
+        "W-8BEN 税务表已提交（马来西亚个人、非美国居民）",
+        "手机端「工作日报」PWA 上线，可添加到主屏幕"
+      ],
+      "next": [
+        "等 Google 审核结果（通常几天，最长 2–4 周）",
+        "扩站：把单页拆成多工具页 + About / Privacy + sitemap + robots",
+        "AdSense 付款方式仍是 Cheque，等余额到门槛再改 CIMB 银行账户（SWIFT: CIBBMYKL）",
+        "GitHub Pages 的 Enforce HTTPS 待开"
+      ],
+      "links": [
+        { "label": "线上站点", "url": "https://calclyhq.com/" },
+        { "label": "ads.txt 检查", "url": "https://calclyhq.com/ads.txt" },
+        { "label": "GitHub 仓库", "url": "https://github.com/Richardtan777/calclyhq" }
+      ]
+    }
+  ]
+}
