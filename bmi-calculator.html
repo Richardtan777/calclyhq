@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BMI Calculator — Metric and Imperial, with Asian Cut-offs</title>
+<meta name="description" content="Calculate body mass index in metric or imperial units and see where the result sits on both the WHO scale and the lower Asian cut-off points.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/bmi-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / BMI calculator</div>
+
+<section class="tool">
+  <h2>BMI Calculator</h2>
+  <p class="sub">Weight and height in the units you already know. Result updates as you type.</p>
+  <div class="seg"><button class="on" data-m="metric">Metric (kg / cm)</button><button data-m="imperial">Imperial (lb / ft·in)</button></div>
+  <div class="grid" id="metricBox">
+    <div><label>Weight (kg)</label><input id="wKg" type="number" inputmode="decimal" step="0.1" value="70"></div>
+    <div><label>Height (cm)</label><input id="hCm" type="number" inputmode="decimal" step="0.1" value="170"></div>
+  </div>
+  <div class="grid" id="imperialBox" style="display:none">
+    <div><label>Weight (lb)</label><input id="wLb" type="number" inputmode="decimal" step="0.1" value="154"></div>
+    <div><label>Height (ft)</label><input id="hFt" type="number" inputmode="numeric" value="5"></div>
+    <div><label>Height (in)</label><input id="hIn" type="number" inputmode="decimal" value="7"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="bOut">—<small>kg/m²</small></div>
+    <div class="rows">
+      <div class="row"><span>WHO category</span><span id="bCat">—</span></div>
+      <div class="row"><span>Asian cut-off category</span><span id="bAsia">—</span></div>
+      <div class="row"><span>Healthy weight range for this height</span><span id="bRange">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>The formula, and why the cut-offs differ</h2>
+  <p>BMI is weight divided by height squared: kg ÷ (m × m). For imperial input the calculator converts to metric first, using 1 lb = 0.45359237 kg and 1 inch = 2.54 cm, so the result is the same figure you would get from metric data.</p>
+  <h3>Two scales, not one</h3>
+  <p>The World Health Organization bands are under 18.5 underweight, 18.5–24.9 healthy, 25–29.9 overweight and 30 or above obese. Studies in East and South-East Asian populations found higher diabetes and cardiovascular risk at lower BMI values, so many clinicians in Asia use 23 rather than 25 as the overweight threshold, and 27.5 rather than 30 for obesity.</p>
+  <table>
+    <tr><th>Band</th><th>WHO</th><th>Asian cut-off</th></tr>
+    <tr><td>Underweight</td><td>below 18.5</td><td>below 18.5</td></tr>
+    <tr><td>Healthy</td><td>18.5 – 24.9</td><td>18.5 – 22.9</td></tr>
+    <tr><td>Overweight</td><td>25 – 29.9</td><td>23 – 27.4</td></tr>
+    <tr><td>Obese</td><td>30 +</td><td>27.5 +</td></tr>
+  </table>
+  <h3>What BMI cannot tell you</h3>
+  <p>BMI does not distinguish muscle from fat, does not describe where fat sits, and is unreliable at the extremes of height. A trained athlete can read as overweight on BMI while carrying little body fat; an older adult can read as healthy while carrying more fat than is desirable. Waist circumference and body-fat measures are better companions to BMI than replacements for it — and a single number is not a diagnosis either way.</p>
+  <h3>Children and pregnancy</h3>
+  <p>Under 18, BMI is read from age- and sex-specific percentile charts, not from the adult table above. During pregnancy BMI is not a useful measure. This calculator is for adults outside pregnancy.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Which cut-off should I use in Malaysia?</summary><p>Many Malaysian and regional guidelines use the Asian bands (overweight from 23, obesity from 27.5). The tool shows both so you can see the difference.</p></details>
+  <details><summary>My BMI says overweight but I lift weights — is something wrong?</summary><p>Nothing is wrong with the calculator; BMI simply cannot see muscle. Use a body-composition measure or waist measurement alongside it.</p></details>
+  <details><summary>What is a healthy weight for my height?</summary><p>The range shown uses 18.5 to 24.9 on the WHO scale for your height. Narrow it further with your doctor if you have other risk factors.</p></details>
+  <details><summary>Is this medical advice?</summary><p>No. It is a screening number, the same one a clinic would calculate before looking at anything else.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/loan-calculator.html">Loan calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/unit-converter.html">Unit converter</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Screening tool only, not medical advice.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+var mode='metric';
+function band(bmi, who){
+  if(who){ if(bmi<18.5) return 'Underweight'; if(bmi<25) return 'Healthy'; if(bmi<30) return 'Overweight'; return 'Obese'; }
+  if(bmi<18.5) return 'Underweight'; if(bmi<23) return 'Healthy'; if(bmi<27.5) return 'Overweight'; return 'Obese';
+}
+function calc(){
+  var kg, cm;
+  if(mode==='metric'){ kg=n($('wKg')); cm=n($('hCm')); }
+  else { kg=n($('wLb'))*0.45359237; cm=(n($('hFt'))*12+n($('hIn')))*2.54; }
+  if(kg<=0||cm<=0){ $('bOut').innerHTML='—<small>kg/m²</small>'; $('bCat').textContent='—'; $('bAsia').textContent='—'; $('bRange').textContent='—'; return; }
+  var m=cm/100, bmi=kg/(m*m);
+  $('bOut').innerHTML='<span>'+bmi.toFixed(1)+'</span><small>kg/m²</small>';
+  $('bCat').textContent=band(bmi,true);
+  $('bAsia').textContent=band(bmi,false);
+  var lo=(18.5*m*m), hi=(24.9*m*m);
+  $('bRange').textContent=(mode==='metric'? lo.toFixed(1)+' – '+hi.toFixed(1)+' kg' : (lo/0.45359237).toFixed(0)+' – '+(hi/0.45359237).toFixed(0)+' lb');
+}
+document.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){
+  mode=b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('on',x.dataset.m===mode);});
+  $('metricBox').style.display=(mode==='metric'?'grid':'none');
+  $('imperialBox').style.display=(mode==='imperial'?'grid':'none');
+  calc();
+}); });
+['wKg','hCm','wLb','hFt','hIn'].forEach(function(id){$(id).addEventListener('input',calc);});
+calc();
+</script>
+</body>
+</html>
