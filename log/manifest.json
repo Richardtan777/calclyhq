@@ -1,0 +1,20 @@
+{
+  "id": "/log/",
+  "name": "Calcly HQ 工作日报",
+  "short_name": "日报",
+  "description": "Calcly HQ 项目每日进展：做了什么、下一步、链接。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0a66ff",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "https://aka.doubaocdn.com/s/JhFtby7ucO", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://aka.doubaocdn.com/s/gWsaE1RN4U", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://aka.doubaocdn.com/s/ALzbWFsTqL", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
