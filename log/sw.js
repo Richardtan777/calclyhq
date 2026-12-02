@@ -1,5 +1,5 @@
 /* Calcly HQ 日报 · service worker */
-var CACHE = 'calcly-log-v1';
+var CACHE = 'calcly-log-v2';
 var ASSETS = ['./', './index.html', './manifest.json', './data.json', './icon.svg'];
 
 self.addEventListener('install', function (e) {
@@ -18,7 +18,6 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
 
-  // data.json 网络优先，保证看到最新
   if (req.url.indexOf('data.json') !== -1) {
     e.respondWith(fetch(req).then(function (res) {
       var copy = res.clone();
@@ -30,12 +29,12 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // 其余缓存优先
-  e.respondWith(caches.match(req).then(function (r) {
-    return r || fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    });
+  // 页面优先取最新，失败再用缓存
+  e.respondWith(fetch(req).then(function (res) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    return res;
+  }).catch(function () {
+    return caches.match(req);
   }));
 });
