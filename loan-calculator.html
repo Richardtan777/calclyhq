@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loan &amp; Instalment Calculator — Reducing Balance and Flat Rate</title>
+<meta name="description" content="Work out the monthly instalment, total interest and full cost of a loan using either reducing balance or flat rate. See why a flat 4% costs more than a 4% reducing-balance loan.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/loan-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Loan calculator</div>
+
+<section class="tool">
+  <h2>Loan &amp; Instalment Calculator</h2>
+  <p class="sub">Enter the amount, the rate and the term. Both bank methods are supported.</p>
+  <div class="grid">
+    <div><label>Loan amount</label><input id="lAmt" type="number" inputmode="decimal" value="30000"></div>
+    <div><label>Interest rate (% per year)</label><input id="lRate" type="number" inputmode="decimal" step="0.01" value="4.5"></div>
+    <div><label>Term (years)</label><input id="lYears" type="number" inputmode="decimal" step="0.5" value="7"></div>
+    <div><label>Payment type</label><select id="lType"><option value="amort">Reducing balance (standard)</option><option value="flat">Flat rate</option></select></div>
+  </div>
+  <div class="out">
+    <div class="big" id="lOut">—<small>/ month</small></div>
+    <div class="rows">
+      <div class="row"><span>Total repaid</span><span id="lTotal">—</span></div>
+      <div class="row"><span>Total interest</span><span id="lInt">—</span></div>
+      <div class="row"><span>Number of payments</span><span id="lN">—</span></div>
+      <div class="row"><span>Effective rate (approx.)</span><span id="lEff">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>How the two methods differ</h2>
+  <p><strong>Reducing balance</strong> charges interest on whatever is still owed. Early payments are mostly interest, later ones mostly principal, and interest falls every month. This is the method behind most mortgages and most business loans, and the monthly figure comes from the standard annuity formula:</p>
+  <p style="font-family:ui-monospace,monospace;background:#f3f6fb;padding:10px 12px;border-radius:8px">M = P × i / (1 − (1 + i)<sup>−N</sup>)</p>
+  <p>where P is the amount borrowed, i is the annual rate divided by 12, and N is the number of monthly payments.</p>
+  <p><strong>Flat rate</strong> charges interest on the original amount for the whole term, as if the balance never went down. The arithmetic is short: interest = P × rate × years, and the total is split evenly across the payments. It is common in hire purchase — car loans, some personal loans and some electronics financing.</p>
+  <h3>Why a flat rate looks cheaper than it is</h3>
+  <p>A flat 4% over 7 years behaves like a reducing-balance loan at roughly 7–8%, because you are paying interest on money you have already repaid. A RM 30,000 loan at flat 4% over 7 years carries RM 8,400 of interest; the same RM 30,000 at 4% reducing balance costs about RM 4,000. Before comparing two offers, put both into the same mode.</p>
+  <h3>What this calculator does not include</h3>
+  <p>Stamp duty, processing fees, insurance or takaful, late-payment charges and early-settlement rules are all outside the maths. In Malaysia the final hire-purchase figure also depends on the rule of 78 or the rebate schedule set by the financier, so treat the result here as the interest cost only, not the contract total.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Which mode should I pick for a car loan?</summary><p>Flat rate, if the dealer quoted you a flat rate (which most Malaysian hire-purchase quotations do). If the bank quoted you a monthly instalment and an annual percentage rate, use reducing balance and check that the payment matches.</p></details>
+  <details><summary>Does a longer term always lower the payment?</summary><p>It lowers the monthly figure but raises the total interest. Stretching a RM 30,000 loan from 5 to 9 years cuts the payment by roughly a third while adding thousands in interest.</p></details>
+  <details><summary>Can I overpay?</summary><p>Many fixed-rate agreements charge a penalty or disallow extra payments. Check the contract before assuming overpayments reduce your interest.</p></details>
+  <details><summary>Is this financial advice?</summary><p>No. It is arithmetic. Your bank's offer document is the only figure that binds.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/percentage-calculator.html">Percentage calculator</a><a href="/date-calculator.html">Date calculator</a><a href="/unit-converter.html">Unit converter</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Estimates only, not financial advice.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function fmt(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});}
+function loan(){
+  var P=n($('lAmt')),r=n($('lRate'))/100,yrs=n($('lYears')),type=$('lType').value;
+  var N=Math.round(yrs*12);
+  if(N<=0||P<=0){$('lOut').innerHTML='—<small>/ month</small>';['lTotal','lInt','lN','lEff'].forEach(function(k){$(k).textContent='—';});return;}
+  var M,total;
+  if(type==='flat'){var fi=P*r*yrs;total=P+fi;M=total/N;}
+  else{var i=r/12;M=(i===0)?P/N:P*i/(1-Math.pow(1+i,-N));total=M*N;}
+  var months=N, eff=0;
+  if(P>0){ var approx; if(type==='flat'){ approx=2*r*months/(months+1); } else { approx=r; }
+    eff=approx*100; }
+  $('lOut').innerHTML='<span>'+fmt(M)+'</span><small>/ month</small>';
+  $('lTotal').textContent=fmt(total);
+  $('lInt').textContent=fmt(total-P);
+  $('lN').textContent=N+' payments';
+  $('lEff').textContent=(type==='flat'? fmt(eff,1)+'% (flat basis)': fmt(eff,1)+'%');
+}
+['lAmt','lRate','lYears','lType'].forEach(function(id){$(id).addEventListener('input',loan);$(id).addEventListener('change',loan);});
+loan();
+</script>
+</body>
+</html>
