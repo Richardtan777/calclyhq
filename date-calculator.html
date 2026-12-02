@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Date Calculator — Days Between Dates and Add or Subtract Days</title>
+<meta name="description" content="Count the days between two dates, or work out the date after adding or subtracting a number of days, including the weekday it falls on.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/date-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Date calculator</div>
+
+<section class="tool">
+  <h2>Date Calculator</h2>
+  <p class="sub">Count backwards from a deadline, or find out how long until one.</p>
+  <div class="grid">
+    <div><label>Start date</label><input id="dA" type="date"></div>
+    <div><label>End date</label><input id="dB" type="date"></div>
+    <div><label>Add / subtract days</label><input id="dN" type="number" inputmode="numeric" value="30"><select id="dDir" style="margin-top:8px"><option value="1">Add</option><option value="-1">Subtract</option></select></div>
+  </div>
+  <div class="out">
+    <div class="big" id="dOut">—<small>days</small></div>
+    <div class="rows">
+      <div class="row"><span>Resulting date</span><span id="dRes">—</span></div>
+      <div class="row"><span>Weekday of the result</span><span id="dWd">—</span></div>
+      <div class="row"><span>Weeks and days</span><span id="dWk">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Inclusive or exclusive?</h2>
+  <p>The difference between two dates, as returned here, counts the number of midnight boundaries crossed. From 1 March to 2 March is one day. This is the same convention a calendar uses, and it is why a “30-day credit term” from an invoice dated 5 March is usually described as due on 4 April — the day of issue does not count, the due date does.</p>
+  <p>If your contract says “within 21 days”, always confirm whether the day of delivery counts. A one-day difference turns into an overdue notice.</p>
+  <h3>Business days and weekends</h3>
+  <p>The count above is calendar days. A delivery that needs five business days starting on a Friday will land on the following Friday, not Wednesday. Public holidays vary by country and are not in this tool — the result labels the weekday so you can see when a weekend is in the middle of your window.</p>
+  <h3>Adding days across month ends</h3>
+  <p>Adding 45 days to 31 January is not the same as adding 1.5 months. Month arithmetic is uneven: 28, 29, 30 or 31 days depending on which month and whether it is a leap year. Counting days, as this tool does, avoids that ambiguity — which is exactly why contracts spell out day counts rather than “one month”.</p>
+  <h3>Leap years</h3>
+  <p>2028 is the next leap year after 2026 in the usual four-year cycle. The calculation is date-based, so 29 February is accounted for automatically.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Does the calculator include the end date?</summary><p>No. It counts the days elapsed between the two dates, which is the standard convention for deadlines and age.</p></details>
+  <details><summary>Can it count only working days?</summary><p>Not currently. It shows the total calendar days and the weekday the result lands on, which is enough to spot weekends.</p></details>
+  <details><summary>What if the end date is earlier than the start date?</summary><p>The result goes negative — useful when you are counting backwards from a deadline.</p></details>
+  <details><summary>Are time zones involved?</summary><p>No. Dates are handled as whole days with no time attached, so there is no midnight shifting between zones.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/loan-calculator.html">Loan calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/unit-converter.html">Unit converter</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Calendar days only; public holidays are not included.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function calc(){
+  var A=$('dA').value, B=$('dB').value, off=n($('dN'))*($('dDir').value==='1'?1:-1);
+  if(A&&B){
+    var a=new Date(A+'T00:00:00'), b=new Date(B+'T00:00:00');
+    var days=Math.round((b-a)/86400000);
+    $('dOut').innerHTML='<span>'+days+'</span><small> days</small>';
+    var w=Math.floor(Math.abs(days)/7), r=Math.abs(days)%7;
+    $('dWk').textContent=(days<0?'−':'')+w+' weeks '+r+' days';
+  } else { $('dOut').innerHTML='—<small>days</small>'; $('dWk').textContent='—'; }
+  if(A){
+    var base=new Date(A+'T00:00:00'); base.setDate(base.getDate()+off);
+    $('dRes').textContent=iso(base);
+    $('dWd').textContent=base.toLocaleDateString('en-GB',{weekday:'long'});
+  } else { $('dRes').textContent='—'; $('dWd').textContent='—'; }
+}
+['dA','dB','dN','dDir'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+(function(){ var t=new Date(); $('dA').value=iso(t); $('dB').value=iso(new Date(t.getTime()+30*86400000)); calc(); })();
+</script>
+</body>
+</html>
