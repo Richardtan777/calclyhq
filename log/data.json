@@ -3,23 +3,22 @@
   "entries": [
     {
       "date": "2026-12-02",
-      "title": "网站上线，审核已交",
+      "title": "网站上线，撑成 5 个工具页",
       "status": "进行中",
       "statusClass": "w",
       "done": [
         "买下域名 calclyhq.com（$11.81/年）",
-        "网站做好并上线，https 正常",
-        "DNS 改到 GitHub，根域 + www 都通",
-        "AdSense 升级成完整账号",
-        "ads.txt 验证通过",
-        "递交站点审核（08:34）",
+        "网站上线，https 正常",
+        "AdSense 升级完整账号 + 递交审核（08:34）",
         "W-8BEN 税表交完",
+        "拆成 5 个工具页：Loan / BMI / Percent / Unit / Date",
+        "补上 About + Privacy + robots + sitemap",
         "做好手机日报 App"
       ],
       "next": [
         "等审核结果（几天到 4 周）",
-        "扩站：多工具页 + About + sitemap",
-        "付款方式改 CIMB（等余额到门槛）"
+        "GSC 提交 sitemap，让 Google 开始收录",
+        "再添 1 个工具页；付款方式等余额到门槛再改银行"
       ],
       "links": [
         { "label": "网站", "url": "https://calclyhq.com/" },
