@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compound Interest Calculator — Savings and Monthly Contributions</title>
+<meta name="description" content="See what a lump sum plus monthly contributions grows to, month by month, at a fixed annual rate. Includes total contributed, interest earned and the effect of time.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/compound-interest.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Compound interest</div>
+
+<section class="tool">
+  <h2>Compound Interest Calculator</h2>
+  <p class="sub">A starting amount plus a monthly top-up, growing at a fixed annual rate.</p>
+  <div class="grid">
+    <div><label>Starting amount</label><input id="pv" type="number" inputmode="decimal" value="10000"></div>
+    <div><label>Monthly contribution</label><input id="pmt" type="number" inputmode="decimal" value="500"></div>
+    <div><label>Annual rate (%)</label><input id="rate" type="number" inputmode="decimal" step="0.01" value="6"></div>
+    <div><label>Years</label><input id="yrs" type="number" inputmode="numeric" value="10"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="fvOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Total contributed</span><span id="contrib">—</span></div>
+      <div class="row"><span>Interest earned</span><span id="earn">—</span></div>
+      <div class="row"><span>Interest as share of the final balance</span><span id="share">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>What the number means</h2>
+  <p>The calculation compounds monthly: each month the balance earns one twelfth of the annual rate, and the contribution is added at the end of the month. Interest on interest is the whole point — at 6% over ten years, more than a third of the final balance comes from growth rather than from what you paid in.</p>
+  <h3>Why the last years feel bigger</h3>
+  <p>Compounding is exponential, and exponentials look flat until they don't. On the same 6% rate, the first five years add relatively little; the balance in year eight is growing faster than the balance in year one, not because the rate changed but because there is more money earning it.</p>
+  <h3>Nominal versus real</h3>
+  <p>A 6% return with 3% inflation is roughly a 3% real return, and that is what the purchasing power grows by. The calculator shows nominal figures only — it does not subtract inflation, taxes or fees. A unit trust with a 1.5% annual fee gives you the same headline rate minus that fee, which over twenty years is a large difference.</p>
+  <h3>Where the assumptions break</h3>
+  <p>Fixed rates are a modelling convenience, not a promise. Deposit rates move, equity returns are uneven year to year, and a single bad year early on can change the picture. Use this to compare scenarios, not to plan a retirement on one line.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Is the contribution added at the start or the end of the month?</summary><p>At the end. Adding at the start instead makes a small difference — about one extra month of growth on each deposit.</p></details>
+  <details><summary>Should I use monthly or annual compounding?</summary><p>Monthly matches most savings accounts and unit trusts. Annual compounding gives a slightly lower result for the same nominal rate.</p></details>
+  <details><summary>What about tax on the interest?</summary><p>Not included. Interest income is taxable in most jurisdictions; the figure here is pre-tax.</p></details>
+  <details><summary>Does inflation show up anywhere?</summary><p>No. For real terms, subtract expected inflation from the rate and re-run.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/loan-calculator.html">Loan calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/date-calculator.html">Date calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Nominal figures, before tax and fees.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function money(x){if(!isFinite(x))return '—';return 'RM '+Math.round(x).toLocaleString('en-US');}
+function calc(){
+  var pv=n($('pv')), pmt=n($('pmt')), r=n($('rate'))/100/12, yrs=n($('yrs'));
+  var months=Math.round(yrs*12), bal=pv, contributed=pv;
+  for(var i=0;i<months;i++){ bal=bal*(1+r)+pmt; contributed+=pmt; }
+  var interest=bal-contributed;
+  $('fvOut').textContent=money(bal);
+  $('contrib').textContent=money(contributed);
+  $('earn').textContent=money(interest);
+  $('share').textContent=(bal>0?(interest/bal*100).toFixed(1)+' %':'—');
+}
+['pv','pmt','rate','yrs'].forEach(function(id){$(id).addEventListener('input',calc);});
+calc();
+</script>
+</body>
+</html>
