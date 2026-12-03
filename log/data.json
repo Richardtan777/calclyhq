@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-02 21:10",
+  "updated": "2026-12-03 21:15",
   "entries": [
+    {
+      "date": "2026-12-03",
+      "title": "多了复利计算器，首页换成 6 张卡",
+      "status": "进行中",
+      "statusClass": "w",
+      "done": [
+        "新增工具页：复利 / 月供成长计算器",
+        "首页换成 6 张工具卡，文案与标题同步改",
+        "sitemap 补上新页（共 9 个网址）"
+      ],
+      "next": [
+        "GSC 提交 sitemap（要你登一下 Google）",
+        "再做 1 个新工具页",
+        "等 AdSense 审核结果"
+      ],
+      "links": [
+        { "label": "复利计算器", "url": "https://calclyhq.com/compound-interest.html" },
+        { "label": "网站", "url": "https://calclyhq.com/" }
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "网站上线，撑成 5 个工具页",
@@ -18,7 +38,7 @@
       "next": [
         "等审核结果（几天到 4 周）",
         "GSC 提交 sitemap，让 Google 开始收录",
-        "再添 1 个工具页；付款方式等余额到门槛再改银行"
+        "再添工具页；付款方式等余额到门槛再改银行"
       ],
       "links": [
         { "label": "网站", "url": "https://calclyhq.com/" },
