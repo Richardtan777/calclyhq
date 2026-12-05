@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Discount Calculator — Percent Off, Sale Price and Stacked Discounts</title>
+<meta name="description" content="Work out the sale price and the money saved from a percent-off discount, combine two discounts correctly, and reverse a sale price back to the original.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/discount-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Discount</div>
+
+<section class="tool">
+  <h2>Discount Calculator</h2>
+  <p class="sub">Percent off a price, with a second discount and sales tax if you need them.</p>
+  <div class="grid">
+    <div><label>Original price</label><input id="price" type="number" inputmode="decimal" step="0.01" value="100"></div>
+    <div><label>Discount (%)</label><input id="d1" type="number" inputmode="decimal" step="0.01" value="20"></div>
+    <div><label>Extra discount (%) — optional</label><input id="d2" type="number" inputmode="decimal" step="0.01" value="0"></div>
+    <div><label>Sales tax after discount (%) — optional</label><input id="tax" type="number" inputmode="decimal" step="0.01" value="0"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="payOut">—</div>
+    <div class="rows">
+      <div class="row"><span>You save</span><span id="save">—</span></div>
+      <div class="row"><span>Effective discount</span><span id="eff">—</span></div>
+      <div class="row"><span>Price before tax</span><span id="pre">—</span></div>
+      <div class="row"><span>Tax added</span><span id="taxAmt">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" style="margin-top:14px">
+  <h2>Reverse: sale price back to original</h2>
+  <p class="sub">You know what you paid and the discount that was applied — what was the original price?</p>
+  <div class="grid">
+    <div><label>Price you paid</label><input id="paid" type="number" inputmode="decimal" step="0.01" value="80"></div>
+    <div><label>Discount applied (%)</label><input id="dr" type="number" inputmode="decimal" step="0.01" value="20"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="origOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Original price</span><span id="orig">—</span></div>
+      <div class="row"><span>Amount discounted</span><span id="cut">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Two discounts are not added together</h2>
+  <p>“30% off, then an extra 20% off” is not 50% off. The second discount applies to the reduced price, not to the original one, so the combined figure is 1 − (0.70 × 0.80) = 44%. The gap widens as the numbers grow: 50% then 50% leaves you paying 25% of the original, not zero. That single misunderstanding accounts for most of the difference between what a shopper expects at the counter and what the receipt shows.</p>
+  <h3>Which comes first, discount or tax?</h3>
+  <p>In nearly every jurisdiction the discount is applied first and sales tax is charged on the discounted amount, which is why this calculator takes tax as an optional last step. If a shop quotes a tax-inclusive price and then discounts it, the arithmetic lands in the same place; if it discounts a tax-exclusive price and adds tax afterwards, the tax is smaller than it would have been on the full price.</p>
+  <h3>Rounding</h3>
+  <p>Results here are shown to two decimals before rounding for display. A till that rounds to the nearest five cents, or a promotion that rounds down to a whole ringgit, will differ by a few cents. Treat the difference as a rounding convention, not an error in the maths.</p>
+  <h3>The reverse direction</h3>
+  <p>Dividing a sale price by the discount factor is the correct way back: a price of 80 paid at 20% off came from 80 ÷ 0.80 = 100. Subtracting 20% from 80 instead gives 60, which is wrong — that is the classic percentage-reversal mistake, and it is worth checking any figure you inherit from someone else before you quote from it.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Can I leave the extra discount and tax blank?</summary><p>Yes. Blank fields count as zero, so a single discount gives a straightforward percent-off result.</p></details>
+  <details><summary>Does the order of the two discounts matter?</summary><p>No — multiplication is commutative, so 20% then 10% gives exactly the same final price as 10% then 20%.</p></details>
+  <details><summary>Why does my receipt differ by a few cents?</summary><p>Rounding. Tills often round each line to the nearest five cents, while this tool keeps full precision until the final display.</p></details>
+  <details><summary>Is this the same as a percentage decrease?</summary><p>Yes, a discount is a percentage decrease. The <a href="/percentage-calculator.html">percentage calculator</a> handles the general case when you want to compare two unrelated values.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/percentage-calculator.html">Percentage calculator</a><a href="/loan-calculator.html">Loan calculator</a><a href="/compound-interest.html">Compound interest</a><a href="/unit-converter.html">Unit converter</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Discounts and tax are estimates for guidance only.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function cur(x){if(!isFinite(x))return '—';var s=Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (x<0?'-':'')+s;}
+function pct(x){return isFinite(x)?x.toFixed(2)+' %':'—';}
+function calc(){
+  var p=n($('price')), d1=n($('d1'))/100, d2=n($('d2'))/100, t=n($('tax'))/100;
+  var net=p*(1-d1)*(1-d2);
+  var gross=net*(1+t);
+  $('payOut').textContent=cur(gross);
+  $('save').textContent=cur(p-net);
+  $('eff').textContent=p>0?pct((1-net/p)*100):'—';
+  $('pre').textContent=cur(net);
+  $('taxAmt').textContent=cur(gross-net);
+}
+function rev(){
+  var pd=n($('paid')), d=n($('dr'))/100;
+  var orig=d<1?pd/(1-d):NaN;
+  $('origOut').textContent=cur(orig);
+  $('orig').textContent=cur(orig);
+  $('cut').textContent=cur(orig-pd);
+}
+['price','d1','d2','tax'].forEach(function(id){$(id).addEventListener('input',calc);});
+['paid','dr'].forEach(function(id){$(id).addEventListener('input',rev);});
+calc();rev();
+</script>
+</body>
+</html>
