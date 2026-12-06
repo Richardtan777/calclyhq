@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VAT / Sales Tax Calculator — Add Tax or Strip Tax From a Price</title>
+<meta name="description" content="Add sales tax or VAT to a net price, or work out the tax hidden inside a tax-inclusive price. Works with any rate, including Malaysia SST and GST.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/tax-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Tax</div>
+
+<section class="tool">
+  <h2>Add tax to a net price</h2>
+  <p class="sub">You have a price before tax and need the tax-inclusive total.</n  ></p>
+  <div class="grid">
+    <div><label>Net price (before tax)</label><input id="net" type="number" inputmode="decimal" step="0.01" value="100"></div>
+    <div><label>Tax rate (%)</label><input id="r1" type="number" inputmode="decimal" step="0.01" value="8"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="grossOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Tax amount</span><span id="taxOut">—</span></div>
+      <div class="row"><span>Total including tax</span><span id="totOut">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" style="margin-top:14px">
+  <h2>Strip the tax out of a total</h2>
+  <p class="sub">The receipt shows only the tax-inclusive amount. Divide, do not subtract — that is the whole trick.</p>
+  <div class="grid">
+    <div><label>Total paid (tax included)</label><input id="gross2" type="number" inputmode="decimal" step="0.01" value="108"></div>
+    <div><label>Tax rate (%)</label><input id="r2" type="number" inputmode="decimal" step="0.01" value="8"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="netOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Net price</span><span id="net2">—</span></div>
+      <div class="row"><span>Tax contained</span><span id="tax2">—</span></div>
+      <div class="row"><span>Effective rate on net</span><span id="eff2">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Adding tax versus removing tax</h2>
+  <p>Adding tax is a multiplication: net × (1 + rate). Removing tax is a division: total ÷ (1 + rate). The second one is where people get it wrong. If a price of 108 includes 8% tax, subtracting 8% of 108 gives 99.36 — but the correct net is 100.00. Subtracting the percentage you were told always overstates the tax, because that percentage was charged on the net amount, not on the total.</p>
+  <h3>Why the difference looks so small</h3>
+  <p>At low rates the error is a few cents per hundred, which is exactly why it survives for years in spreadsheets. On a quotation of 10,000 at 8%, subtracting instead of dividing loses about 59 — enough to matter on a supplier invoice or a customer refund.</p>
+  <h3>Which rate applies</h3>
+  <p>This tool takes whatever rate you type, because rates change and because they differ by country and by goods category. In Malaysia, sales tax under SST is commonly 5%, 10%, or 8% for certain services, and the old GST rate was 6% — always confirm the current rate and your registration status with the tax authority rather than relying on a calculator. Rates are also frequently reduced temporarily, which is another reason not to hard-code one.</n>
+  <h3>Tax-inclusive pricing</h3>
+  <p>If you are quoting to a customer and the price must be tax-inclusive, work backwards with the second box so the net figure you keep is exact. Rounding the total up to a tidy figure also shifts the net amount slightly; the calculator shows both so the difference is visible.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Can I use this for VAT, GST and SST?</summary><p>Yes. The arithmetic is identical — type the rate that applies to you. Only the label on the invoice differs.</p></details>
+  <details><summary>Why is the stripped tax not simply 8% of the total?</summary><p>Because the 8% was charged on the net price. Dividing by 1.08 recovers that net; taking 8% of the total would charge tax on tax.</p></details>
+  <details><summary>Does it handle multiple items at different rates?</summary><p>Not in one pass. Run each line separately at its own rate, then add the totals.</p></details>
+  <details><summary>Is this tax advice?</summary><p>No. It is arithmetic only. Registration thresholds, exemptions and filing rules are questions for your accountant or the tax authority.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/discount-calculator.html">Discount calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/loan-calculator.html">Loan calculator</a><a href="/compound-interest.html">Compound interest</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Tax rates and rules vary by country; verify the rate that applies to you.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function cur(x){if(!isFinite(x))return '—';var s=Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (x<0?'-':'')+s;}
+function pct(x){return isFinite(x)?x.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+' %':'—';}
+function calcAdd(){
+  var net=n($('net')), r=n($('r1'))/100;
+  var tax=net*r, gross=net+tax;
+  $('grossOut').textContent=cur(gross);
+  $('taxOut').textContent=cur(tax);
+  $('totOut').textContent=cur(gross);
+}
+function calcStrip(){
+  var gross=n($('gross2')), r=n($('r2'))/100;
+  var net=r>-1?gross/(1+r):NaN;
+  var tax=gross-net;
+  $('netOut').textContent=cur(net);
+  $('net2').textContent=cur(net);
+  $('tax2').textContent=cur(tax);
+  $('eff2').textContent=net>0?pct(tax/net*100):'—';
+}
+['net','r1'].forEach(function(id){$(id).addEventListener('input',calcAdd);});
+['gross2','r2'].forEach(function(id){$(id).addEventListener('input',calcStrip);});
+calcAdd();calcStrip();
+</script>
+</body>
+</html>
