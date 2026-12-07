@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salary Calculator — Hourly, Weekly, Monthly and Annual Pay Converted</title>
+<meta name="description" content="Convert pay between hourly, weekly, monthly and yearly in one step, and work out what a raise or a pay cut actually adds per month.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/salary-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Salary</div>
+
+<section class="tool">
+  <h2>Convert pay between periods</h2>
+  <p class="sub">Type one figure, pick what it is, and every other period fills in.</p>
+  <div class="grid">
+    <div><label>Amount</label><input id="amt" type="number" inputmode="decimal" step="0.01" value="5000"></div>
+    <div><label>This amount is</label>
+      <select id="unit">
+        <option value="year">Per year</option>
+        <option value="month" selected>Per month</option>
+        <option value="week">Per week</option>
+        <option value="hour">Per hour</option>
+      </select>
+    </div>
+    <div><label>Hours per week</label><input id="hpw" type="number" inputmode="decimal" step="0.5" value="40"></div>
+    <div><label>Paid weeks per year</label><input id="wpy" type="number" inputmode="decimal" step="1" value="52"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="bigOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Per year</span><span id="oYear">—</span></div>
+      <div class="row"><span>Per month</span><span id="oMonth">—</span></div>
+      <div class="row"><span>Per week</span><span id="oWeek">—</span></div>
+      <div class="row"><span>Per hour</span><span id="oHour">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" style="margin-top:14px">
+  <h2>What a raise really adds</h2>
+  <p class="sub">A percentage on paper is not the same as the money that arrives each month.</p>
+  <div class="grid">
+    <div><label>Current yearly pay</label><input id="cur" type="number" inputmode="decimal" step="0.01" value="60000"></div>
+    <div><label>Raise (%)</label><input id="raise" type="number" inputmode="decimal" step="0.01" value="5"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="newOut">—</div>
+    <div class="rows">
+      <div class="row"><span>New yearly pay</span><span id="newYear">—</span></div>
+      <div class="row"><span>Extra per month</span><span id="extraMonth">—</span></div>
+      <div class="row"><span>Extra per week</span><span id="extraWeek">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Why the hourly figure surprises people</h2>
+  <p>Hourly pay is not yearly pay divided by 12 or by 4. It is yearly pay divided by the hours you actually get paid for: hours per week × paid weeks per year. At 40 hours and 52 weeks that is 2,080 hours. Many people use 4 weeks per month instead, which quietly adds four extra weeks a year and makes the hourly rate look lower than it is.</p>
+  <h3>The month is not four weeks</h3>
+  <p>A month averages 4.33 weeks, not 4. If you multiply a weekly wage by 4 to estimate the monthly figure, you understate it by roughly 8%. That is the same size as a decent annual raise, which is why the error is worth fixing once and then trusting the tool.</p>
+  <h3>Gross pay is not take-home pay</h3>
+  <p>Everything here is gross: the figure before income tax, social security and any pension contributions. Take-home depends on your country, your tax band and your deductions, so treat the result as the starting number, not the amount that lands in your account. If you need to add or remove a tax rate, use the tax calculator separately.</p>
+  <h3>Comparing two offers</h3>
+  <p>The useful comparison is not the yearly number but the hourly one, because it is the only figure that accounts for how many hours the job actually costs you. A higher salary with a longer week can be the worse offer, and the converter shows that in one step.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>Should I use 52 weeks or 48?</summary><p>Use whatever your contract pays. Many salaried jobs pay 52 weeks; contract and seasonal work often pays fewer. The tool takes your number rather than assuming one.</p></details>
+  <details><summary>Does it handle overtime?</summary><p>Not directly. Add the overtime hours into the hours-per-week box if they are regular, or calculate the overtime amount separately and add it to the yearly figure.</p></details>
+  <details><summary>Is the monthly figure the same every month?</summary><p>No. Employers usually divide the yearly figure by 12, so months are equal on paper even though their working days differ. Daily rates therefore vary month to month.</p></details>
+  <details><summary>Does this include tax or EPF?</summary><p>No. It is gross pay only. Tax, EPF, SOCSO and similar deductions are applied afterwards and differ by country and by employment status.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/tax-calculator.html">Tax calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/compound-interest.html">Compound interest</a><a href="/loan-calculator.html">Loan calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Figures are gross pay before tax and deductions; check your own contract terms.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function n(el){var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function cur(x){if(!isFinite(x))return '—';var s=Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (x<0?'-':'')+s;}
+function conv(){
+  var amt=n($('amt')), unit=$('unit').value;
+  var hpw=n($('hpw')), wpy=n($('wpy'));
+  if(hpw<=0||wpy<=0){$('bigOut').textContent='—';return;}
+  var hours=hpw*wpy;
+  var yearly;
+  if(unit==='year')yearly=amt;
+  else if(unit==='month')yearly=amt*12;
+  else if(unit==='week')yearly=amt*wpy;
+  else yearly=amt*hours;
+  var monthly=yearly/12, weekly=yearly/wpy, hourly=hourlyRate(yearly,hours);
+  $('bigOut').textContent=cur(hourly)+' / hour';
+  $('oYear').textContent=cur(yearly);
+  $('oMonth').textContent=cur(monthly);
+  $('oWeek').textContent=cur(weekly);
+  $('oHour').textContent=cur(hourly);
+}
+function hourlyRate(yearly,hours){return hours>0?yearly/hours:NaN;}
+function raiseCalc(){
+  var c=n($('cur')), r=n($('raise'))/100;
+  var nw=c*(1+r), diff=nw-c;
+  $('newOut').textContent=cur(nw);
+  $('newYear').textContent=cur(nw);
+  $('extraMonth').textContent=cur(diff/12);
+  $('extraWeek').textContent=cur(diff/52);
+}
+['amt','unit','hpw','wpy'].forEach(function(id){$(id).addEventListener('input',conv);$(id).addEventListener('change',conv);});
+['cur','raise'].forEach(function(id){$(id).addEventListener('input',raiseCalc);});
+conv();raiseCalc();
+</script>
+</body>
+</html>
