@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Age Calculator — Exact Age in Years, Months and Days</title>
+<meta name="description" content="Work out your exact age in years, months and days from a date of birth, plus total months, total days, the day of the week you were born and how long until your next birthday.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="canonical" href="https://calclyhq.com/age-calculator.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / Age</div>
+
+<section class="tool">
+  <h2>Your exact age</h2>
+  <p class="sub">Pick the date of birth and the date you want to measure to. Today is filled in already.</p>
+  <div class="grid">
+    <div><label>Date of birth</label><input id="dob" type="date" value="1990-01-01"></div>
+    <div><label>Age at date</label><input id="asof" type="date"></div>
+  </div>
+  <div class="out">
+    <div class="big" id="bigOut">—</div>
+    <div class="rows">
+      <div class="row"><span>In months</span><span id="oMonths">—</span></div>
+      <div class="row"><span>In weeks</span><span id="oWeeks">—</span></div>
+      <div class="row"><span>In days</span><span id="oDays">—</span></div>
+      <div class="row"><span>Born on a</span><span id="oWeekday">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" style="margin-top:14px">
+  <h2>Next birthday</h2>
+  <p class="sub">How long until the next one, and which day of the week it falls on.</p>
+  <div class="out">
+    <div class="big" id="nbOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Date</span><span id="nbDate">—</span></div>
+      <div class="row"><span>Falls on a</span><span id="nbDay">—</span></div>
+      <div class="row"><span>Turning</span><span id="nbAge">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Why "years, months and days" is not simple subtraction</h2>
+  <p>Subtracting the year, month and day fields separately gives the wrong answer whenever the day of the month has not been reached yet. Born on 31 January, on 1 March you are not one month and negative two days old — you are one month and one day. This tool counts whole months forward from the birth date, clamping the day to the length of each month it passes, and then counts the remaining days, so no negative remainder can appear.</p>
+  <h3>Two people born one day apart are not always one day apart in age</h3>
+  <p>Because months have different lengths, the gap in days between two birthdays can differ from the gap in "calendar age". That is why age in years is a convenient label, not a precise measurement, and why legal ages are usually tested on the birthday itself.</p>
+  <h3>29 February</h3>
+  <p>A 29 February birthday has no date in a common year. This tool treats the next birthday as 1 March in non-leap years, the most common convention, so the countdown never shows a day that does not exist.</p>
+  <h3>What this does not do</h3>
+  <p>It does not convert to a time zone or a time of birth — only whole dates are compared, so the result is the age at the start of the chosen day. For anything involving hours, use the date calculator instead.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>How is the total in days counted?</summary><p>It is the number of calendar days between the two dates, counting the day after the start as day one. Daylight saving and time zones are ignored, because the input is a date, not a timestamp.</p></details>
+  <details><summary>Should today count as a day?</summary><p>This tool counts up to the start of the "age at date", so a birthday that has not yet happened today is not included. Add one day to the end date if you want to count today itself.</p></details>
+  <details><summary>Can I use it for anything other than age?</summary><p>Yes. It is the same arithmetic for the length of a contract, a warranty period, or the number of days since an event — set the two dates and read the rows underneath.</p></details>
+  <details><summary>Why does the weekday matter?</summary><p>It is asked often ("what day was I born on?"), and it is one line of code once the dates are already in hand, so it is included rather than left out.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/date-calculator.html">Date calculator</a><a href="/compound-interest.html">Compound interest</a><a href="/salary-calculator.html">Salary calculator</a><a href="/bmi-calculator.html">BMI calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Age is calculated from whole dates only; results are guidance, not a legal or medical record.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function parseDate(v){ // "YYYY-MM-DD" -> UTC date, or null
+  if(!v)return null;
+  var p=v.split('-');
+  if(p.length!==3)return null;
+  var y=parseInt(p[0],10),m=parseInt(p[1],10),d=parseInt(p[2],10);
+  if(!y||!m||!d)return null;
+  var dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return null;
+  return dt;
+}
+function daysBetween(a,b){return Math.round((b-a)/86400000);}
+function weekday(dt){return DAYS[dt.getUTCDay()];}
+function fmt(dt){return dt.getUTCDate()+' '+MONTHS[dt.getUTCMonth()]+' '+dt.getUTCFullYear();}
+function addMonthsClamped(dt,months){ // add whole months, day clamped to the month length
+  var total=dt.getUTCFullYear()*12+dt.getUTCMonth()+months;
+  var ny=Math.floor(total/12), nm=total%12;
+  var dim=new Date(Date.UTC(ny,nm+1,0)).getUTCDate();
+  return new Date(Date.UTC(ny,nm,Math.min(dt.getUTCDate(),dim)));
+}
+function ymday(dob,ref){ // years, months, days — by walking whole months from the birth date
+  var months=(ref.getUTCFullYear()-dob.getUTCFullYear())*12+(ref.getUTCMonth()-dob.getUTCMonth());
+  var c=addMonthsClamped(dob,months);
+  while(months>0&&c>ref){months--;c=addMonthsClamped(dob,months);}
+  var d=daysBetween(c,ref);
+  return {y:Math.floor(months/12),m:months%12,d:d};
+}
+function todayISO(){
+  var t=new Date();
+  var s=('0'+(t.getMonth()+1)).slice(-2),u=('0'+t.getDate()).slice(-2);
+  return t.getFullYear()+'-'+s+'-'+u;
+}
+function nextBirthday(dob,ref){
+  var y=ref.getUTCFullYear();
+  function mk(year){
+    var m=dob.getUTCMonth(), d=dob.getUTCDate();
+    var dt=new Date(Date.UTC(year,m,d));
+    if(dt.getUTCMonth()!==m||dt.getUTCDate()!==d){dt=new Date(Date.UTC(year,m+1,1));} // 29 Feb in common year -> 1 Mar
+    return dt;
+  }
+  var cand=mk(y);
+  if(daysBetween(ref,cand)<=0)cand=mk(y+1);
+  return cand;
+}
+function calc(){
+  var dob=parseDate($('dob').value), ref=parseDate($('asof').value);
+  if(!dob||!ref||ref<dob){
+    $('bigOut').textContent='—';
+    ['oMonths','oWeeks','oDays','oWeekday','nbOut','nbDate','nbDay','nbAge'].forEach(function(k){$(k).textContent='—';});
+    if(dob&&ref&&ref<dob)$('bigOut').textContent='Age at date is before the birth date';
+    return;
+  }
+  var a=ymday(dob,ref);
+  $('bigOut').textContent=a.y+' years '+a.m+' months '+a.d+' days';
+  $('oMonths').textContent=String(a.y*12+a.m)+' months';
+  $('oWeeks').textContent=String(Math.floor(daysBetween(dob,ref)/7))+' weeks '+String(daysBetween(dob,ref)%7)+' days';
+  $('oDays').textContent=String(daysBetween(dob,ref))+' days';
+  $('oWeekday').textContent=weekday(dob);
+  var nb=nextBirthday(dob,ref), left=daysBetween(ref,nb);
+  $('nbOut').textContent=left===0?'Today':'in '+left+(left===1?' day':' days');
+  $('nbDate').textContent=fmt(nb);
+  $('nbDay').textContent=weekday(nb);
+  $('nbAge').textContent=String(nb.getUTCFullYear()-dob.getUTCFullYear());
+}
+$('asof').value=todayISO();
+['dob','asof'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>
