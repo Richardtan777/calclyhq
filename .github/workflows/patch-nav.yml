@@ -1,8 +1,7 @@
 name: patch-nav
+# 一次性批量补 nav 的工具；GitHub Actions 在本仓库未启用，故改为手动触发（留档，防止自动运行）
 on:
-  push:
-    paths:
-      - '.github/navtrigger.txt'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
