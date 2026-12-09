@@ -1,0 +1,20 @@
+name: patch-nav
+on:
+  push:
+    paths:
+      - '.github/navtrigger.txt'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch nav and footer
+        run: |
+          python3 .github/navfix.py
+          git config user.name "nav-bot"
+          git config user.email "bot@calclyhq.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Unify nav and footer links across six tool pages"
+          git push
