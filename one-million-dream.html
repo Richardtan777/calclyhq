@@ -26,6 +26,9 @@
  font-family:inherit;font-size:19px;text-align:right;color:#12233a}
 .pot .cols input::-webkit-outer-spin-button,.pot .cols input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pot .cols input{-moz-appearance:textfield}
+.pot .pgrow{margin-top:9px;padding-top:8px;border-top:1px dashed #c8d9ec;
+ display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#5a718d}
+.pot .pgrow b{color:#1a5aa8;white-space:nowrap;font-size:13.5px}
 .addPot{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:1.5px dashed #9dbde3;background:#f2f8ff;
  font-family:inherit;font-size:14.5px;font-weight:800;color:#1a5aa8;cursor:pointer}
 .brk{display:grid;gap:5px;margin-top:8px;padding-top:9px;border-top:1px dashed #b9cfe6}
@@ -144,7 +147,8 @@ function addPot(name,amount,rate,mon){
       '<div class="cbal"><label>Balance (RM)</label><input class="pamt" type="number" inputmode="decimal" step="100" placeholder="0" value="'+(amount||'')+'"></div>'+
       '<div><label>% / yr</label><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'"></div>'+
       '<div><label>+ / month (RM)</label><input class="pmon" type="number" inputmode="decimal" step="50" placeholder="0" value="'+(mon||'')+'"></div>'+
-    '</div>';
+    '</div>'+
+    '<div class="pgrow"></div>';
   row.querySelector('.pdel').onclick=function(){ row.remove(); calc(); };
   row.addEventListener('input',calc);
   document.getElementById('pots').appendChild(row);
@@ -162,16 +166,19 @@ function calc(){
     var r=parseFloat(row.querySelector('.prate').value); if(!isFinite(r)) r=0;
     var m=parseFloat(row.querySelector('.pmon').value); if(!isFinite(m)) m=0;
     var name=(row.querySelector('.pname').value||'').trim()||'Other savings';
-    pots.push({name:name,a:a,r:mRate(r),m:m});
+    pots.push({name:name,a:a,r:mRate(r),m:m,row:row});
   });
 
   var grownCash=fvLump(cA,cR,n)+fvMon(cM,cR,n);
   var grownPot=0, monthlyIn=cM, brk=[{name:'Cash savings',value:grownCash}];
   if(grownCash>0 && cA>0) brk[0].name='Cash savings';
+  var yrEnd=String(new Date().getFullYear()+Math.round(yrs));
   pots.forEach(function(p){
     var f=fvLump(p.a,p.r,n)+fvMon(p.m,p.r,n);
     grownPot+=f; monthlyIn+=p.m;
     brk.push({name:p.name,value:f});
+    var g=p.row.querySelector('.pgrow');
+    g.innerHTML=(yrs>0&&(p.a>0||p.m>0))?'<span>Grows to by '+yrEnd+'</span><b>'+rm(f)+'</b>':'';
   });
   var grown=grownCash+grownPot;
 
