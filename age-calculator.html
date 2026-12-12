@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Age Calculator — Exact Age in Years, Months and Days</title>
 <meta name="description" content="Work out your exact age in years, months and days from a date of birth, plus total months, total days, the day of the week you were born and how long until your next birthday.">
-<meta name="theme-color" content="#f7f8fa">
+<meta name="theme-color" content="#e8eff8">
 <link rel="canonical" href="https://calclyhq.com/age-calculator.html">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
-  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
-  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a></nav>
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Age Calculator</div>
 </div></div></header>
 <main class="wrap">
-<div class="crumb"><a href="/">Home</a> / Age</div>
 
 <section class="tool">
-  <h2>Your exact age</h2>
   <p class="sub">Pick the date of birth and the date you want to measure to. Today is filled in already.</p>
   <div class="grid">
     <div><label>Date of birth</label><input id="dob" type="date" value="1990-01-01"></div>
     <div><label>Age at date</label><input id="asof" type="date"></div>
   </div>
+  <div class="acts"><button class="btn reset" id="resetBtn">Reset</button><button class="btn go" id="calcBtn">Calculate</button></div>
+
   <div class="out">
     <div class="big" id="bigOut">—</div>
     <div class="rows">
@@ -49,8 +49,10 @@
   </div>
 </section>
 
-<div class="ad" data-ad>Advertisement</div>
+<div class="ad tall" data-ad>Advertisement space</div>
 
+<button class="repbtn" id="repBtn">Report — the maths &amp; FAQs</button>
+<div class="report" id="report" hidden>
 <section class="article">
   <h2>Why "years, months and days" is not simple subtraction</h2>
   <p>Subtracting the year, month and day fields separately gives the wrong answer whenever the day of the month has not been reached yet. Born on 31 January, on 1 March you are not one month and negative two days old — you are one month and one day. This tool counts whole months forward from the birth date, clamping the day to the length of each month it passes, and then counts the remaining days, so no negative remainder can appear.</p>
@@ -69,8 +71,8 @@
   <details><summary>Can I use it for anything other than age?</summary><p>Yes. It is the same arithmetic for the length of a contract, a warranty period, or the number of days since an event — set the two dates and read the rows underneath.</p></details>
   <details><summary>Why does the weekday matter?</summary><p>It is asked often ("what day was I born on?"), and it is one line of code once the dates are already in hand, so it is included rather than left out.</p></details>
 </section>
+</div>
 
-<div class="ad" data-ad>Advertisement</div>
 <section class="rel"><a href="/date-calculator.html">Date calculator</a><a href="/compound-interest.html">Compound interest</a><a href="/salary-calculator.html">Salary calculator</a><a href="/bmi-calculator.html">BMI calculator</a></section>
 </main>
 <footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Age is calculated from whole dates only; results are guidance, not a legal or medical record.</div></div></footer>
@@ -144,6 +146,33 @@ function calc(){
 $('asof').value=todayISO();
 ['dob','asof'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
 calc();
+document.getElementById('repBtn').onclick=function(){
+  var r=document.getElementById('report');
+  if(r.hasAttribute('hidden')){ r.removeAttribute('hidden'); this.textContent='Hide the report'; }
+  else { r.setAttribute('hidden',''); this.textContent='Report — the maths & FAQs'; }
+};
+
+/* ---------- reset + calculate the page values ---------- */
+(function(){
+  var defs=[];
+  document.querySelectorAll('section.tool input,section.tool select').forEach(function(el){defs.push(el);});
+  var snap=defs.map(function(el){return el.value;});
+  var segOn=document.querySelector('section.tool .seg button.on');
+  function fire(){
+    document.querySelectorAll('section.tool input,section.tool select').forEach(function(el){
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+  }
+  var r=document.getElementById('resetBtn');
+  if(r) r.onclick=function(){
+    if(segOn) segOn.click();
+    defs.forEach(function(el,i){ el.value=snap[i]; });
+    fire();
+  };
+  var c=document.getElementById('calcBtn');
+  if(c) c.onclick=function(){ fire(); };
+})();
 </script>
 </body>
 </html>
