@@ -17,11 +17,13 @@
  padding:10px 12px;font-family:inherit;font-size:15px;font-weight:700;color:#12233a}
 .pot .pdel{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1.5px solid #f0c7c7;background:#fff;
  color:#b8483f;font-size:15px;cursor:pointer;padding:0}
-.pot .cols{display:grid;grid-template-columns:1fr 74px 104px;gap:8px;margin-top:8px}
+/* balance gets a full row so big numbers (e.g. 1,000,000) always fit */
+.pot .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pot .cols .cbal{grid-column:1/-1}
 .pot .cols div{min-width:0}
 .pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin-bottom:4px}
-.pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:10px 9px;
- font-family:inherit;font-size:15px;text-align:right;color:#12233a}
+.pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:11px 10px;
+ font-family:inherit;font-size:19px;text-align:right;color:#12233a}
 .pot .cols input::-webkit-outer-spin-button,.pot .cols input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pot .cols input{-moz-appearance:textfield}
 .addPot{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:1.5px dashed #9dbde3;background:#f2f8ff;
@@ -38,8 +40,7 @@
 .out .big{font-size:clamp(21px,6.2vw,27px);line-height:1.18}
 #gapOut{white-space:normal;word-break:break-word}
 @media(max-width:400px){
- .pot .cols{grid-template-columns:1fr 66px 92px}
- .pot .cols input{font-size:14px;padding:10px 7px}
+ .pot .cols input{font-size:18px;padding:10px 8px}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
@@ -140,9 +141,9 @@ function addPot(name,amount,rate,mon){
     '<div class="top"><input class="pname" placeholder="EPF, ASB, unit trust…" value="'+(name||'')+'">'+
     '<button class="pdel" type="button" aria-label="Remove">✕</button></div>'+
     '<div class="cols">'+
-      '<div><label>Balance</label><input class="pamt" type="number" inputmode="decimal" step="100" placeholder="0" value="'+(amount||'')+'"></div>'+
+      '<div class="cbal"><label>Balance (RM)</label><input class="pamt" type="number" inputmode="decimal" step="100" placeholder="0" value="'+(amount||'')+'"></div>'+
       '<div><label>% / yr</label><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'"></div>'+
-      '<div><label>+ / month</label><input class="pmon" type="number" inputmode="decimal" step="50" placeholder="0" value="'+(mon||'')+'"></div>'+
+      '<div><label>+ / month (RM)</label><input class="pmon" type="number" inputmode="decimal" step="50" placeholder="0" value="'+(mon||'')+'"></div>'+
     '</div>';
   row.querySelector('.pdel').onclick=function(){ row.remove(); calc(); };
   row.addEventListener('input',calc);
