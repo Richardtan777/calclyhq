@@ -32,9 +32,9 @@ a:hover{text-decoration:underline}
 /* ---------- header ---------- */
 header{
   position:sticky;top:0;z-index:10;
-  background:rgba(255,255,255,.88);
-  -webkit-backdrop-filter:blur(16px) saturate(140%);
-  backdrop-filter:blur(16px) saturate(140%);
+  background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
   border-bottom:1px solid #e7f0fc;
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px -18px rgba(16,52,110,.35);
 }
@@ -90,8 +90,7 @@ header nav a.on:hover{background:linear-gradient(135deg,#4aa2f5,#1f6fe0);color:#
 .lb:active{transform:scale(.97)}
 .lbi{font-size:23px;line-height:1;display:block}
 
-/* ---------- card / hub (unchanged look, see below) ---------- */
-
+/* ---------- card / hub ---------- */
 .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;
