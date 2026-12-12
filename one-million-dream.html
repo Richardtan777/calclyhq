@@ -121,7 +121,7 @@ function main(){
     else { yrs = Infinity; }
   }
 
-  $('needOut').textContent = num2(need) + ' / month';
+  $('needOut').textContent = need>0 ? num2(need) + ' / month' : 'No monthly saving needed';
   $('curOut').textContent = num2(PM);
   $('gapOut').textContent = num2(need-PM) + (need-PM>0?' short':' spare');
   $('projOut').textContent = num(projected);
