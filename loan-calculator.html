@@ -12,21 +12,20 @@
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
-  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
-  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a></nav>
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Loan calculator</div>
 </div></div></header>
 <main class="wrap">
-<div class="crumb"><a href="/">Home</a> / Loan calculator</div>
 
 <section class="tool">
-  <h2>Loan &amp; Instalment Calculator</h2>
-  <p class="sub">Enter the amount, the rate and the term. Both bank methods are supported.</p>
+  <p class="sub" style="margin-top:2px">Enter the amount, the rate and the term. Both bank methods are supported.</p>
   <div class="grid">
     <div><label>Loan amount</label><input id="lAmt" type="number" inputmode="decimal" value="30000"></div>
     <div><label>Interest rate (% per year)</label><input id="lRate" type="number" inputmode="decimal" step="0.01" value="4.5"></div>
     <div><label>Term (years)</label><input id="lYears" type="number" inputmode="decimal" step="0.5" value="7"></div>
     <div><label>Payment type</label><select id="lType"><option value="amort">Reducing balance (standard)</option><option value="flat">Flat rate</option></select></div>
   </div>
+  <div class="acts"><button class="btn reset" id="resetBtn">Reset</button><button class="btn go" id="calcBtn">Calculate</button></div>
   <div class="out">
     <div class="big" id="lOut">—<small>/ month</small></div>
     <div class="rows">
@@ -38,7 +37,7 @@
   </div>
 </section>
 
-<div class="ad" data-ad>Advertisement</div>
+<div class="ad tall" data-ad>Advertisement space</div>
 
 <section class="article">
   <h2>How the two methods differ</h2>
@@ -85,6 +84,10 @@ function loan(){
   $('lEff').textContent=(type==='flat'? fmt(eff,1)+'% (flat basis)': fmt(eff,1)+'%');
 }
 ['lAmt','lRate','lYears','lType'].forEach(function(id){$(id).addEventListener('input',loan);$(id).addEventListener('change',loan);});
+$('calcBtn').onclick=loan;
+$('resetBtn').onclick=function(){
+  $('lAmt').value=30000;$('lRate').value=4.5;$('lYears').value=7;$('lType').value='amort';loan();
+};
 loan();
 </script>
 </body>
