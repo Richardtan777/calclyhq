@@ -4,41 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Million Dream Calculator — How Much to Save Each Month to Hit 1M</title>
-<meta name="description" content="Pick your target (RM1m, 2m, 10m), the years, your cash savings at 2% and other pots like EPF at 5%. See what you will have, what is still missing, and exactly how much to save each month.">
-<meta name="theme-color" content="#f4f8ff">
+<meta name="description" content="Pick your target, the years, your cash savings, your EPF balance and monthly EPF contribution. See what you will own, what is still missing, and the extra to save each month.">
+<meta name="theme-color" content="#e8eff8">
 <link rel="canonical" href="https://calclyhq.com/one-million-dream.html">
 <link rel="stylesheet" href="/style.css">
 <style>
-/* pots = repeatable "other savings" rows */
-.pots{display:grid;gap:10px;margin-top:4px}
-.pot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 10px 10px 12px;
- background:#fff;border:1px solid #e3edfa;border-radius:14px;box-shadow:0 1px 2px rgba(16,52,110,.05)}
-.pot .pname{flex:1 1 130px;min-width:0;border:1px solid #dbe6f5;border-radius:10px;background:#f8fbff;
- padding:11px 12px;font-family:inherit;font-size:15px;font-weight:600;color:#16283d}
-.pot .pamt{flex:1 1 110px;min-width:0;border:1px solid #dbe6f5;border-radius:10px;background:#fff;
- padding:11px 12px;font-family:inherit;font-size:16px;text-align:right;color:#16283d}
-.pot .pct{display:flex;align-items:center;gap:5px;flex:0 0 auto;font-size:13px;color:#5b6f88;font-weight:600}
-.pot .prate{width:62px;border:1px solid #dbe6f5;border-radius:10px;background:#fff;padding:11px 8px;
- font-family:inherit;font-size:15px;text-align:right;color:#16283d}
-.pot .pdel{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid #f3d4d4;background:#fff7f7;
- color:#c0554f;font-size:15px;cursor:pointer;padding:0}
-.addPot{width:100%;margin-top:10px;min-height:46px;border-radius:12px;border:1px dashed #b7d2f2;background:#f6faff;
- font-family:inherit;font-size:14.5px;font-weight:700;color:#1c62b8;cursor:pointer}
-.addPot:active{transform:scale(.99)}
-/* breakdown of what each pot becomes */
-.brk{display:grid;gap:5px;margin-top:8px;padding-top:9px;border-top:1px dashed #cfe0f4}
+/* one pot = one savings account: balance, rate, and the monthly top-up */
+.pots{display:grid;gap:10px;margin-top:8px}
+.pot{background:#fbfdff;border:1.5px solid #c2d5ea;border-radius:14px;padding:10px 11px}
+.pot .top{display:flex;gap:8px;align-items:center}
+.pot .pname{flex:1 1 auto;min-width:0;background:#fff;border:1.5px solid #b6cbe4;border-radius:10px;
+ padding:10px 12px;font-family:inherit;font-size:15px;font-weight:700;color:#12233a}
+.pot .pdel{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1.5px solid #f0c7c7;background:#fff;
+ color:#b8483f;font-size:15px;cursor:pointer;padding:0}
+.pot .cols{display:grid;grid-template-columns:1fr 74px 104px;gap:8px;margin-top:8px}
+.pot .cols div{min-width:0}
+.pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin-bottom:4px}
+.pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:10px 9px;
+ font-family:inherit;font-size:15px;text-align:right;color:#12233a}
+.pot .cols input::-webkit-outer-spin-button,.pot .cols input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pot .cols input{-moz-appearance:textfield}
+.addPot{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:1.5px dashed #9dbde3;background:#f2f8ff;
+ font-family:inherit;font-size:14.5px;font-weight:800;color:#1a5aa8;cursor:pointer}
+.brk{display:grid;gap:5px;margin-top:8px;padding-top:9px;border-top:1px dashed #b9cfe6}
 .brk div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#3f5570}
-.brk div b{color:#16283d;white-space:nowrap}
+.brk div b{color:#12233a;white-space:nowrap}
+.sect{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5a718d;
+ margin:20px 0 8px;padding-top:14px;border-top:1.5px dashed #c8d9ec}
+.note2{font-size:12.5px;color:#7b8fa8;margin:10px 0 0;line-height:1.55}
 .out .row span:first-child{line-height:1.4}
+.out .row span:first-child{flex:1 1 auto;min-width:0;padding-right:10px}
 .out .row span:last-child{white-space:nowrap;text-align:right}
-.note2{font-size:12.5px;color:#8a9bb2;margin:10px 0 0;line-height:1.55}
+.out .big{font-size:clamp(21px,6.2vw,27px);line-height:1.18}
+#gapOut{white-space:normal;word-break:break-word}
 @media(max-width:400px){
- .pot .pname{flex:1 1 100%}
- .pot .pamt{flex:1 1 100px}
+ .pot .cols{grid-template-columns:1fr 66px 92px}
+ .pot .cols input{font-size:14px;padding:10px 7px}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator work out the gap?","acceptedAnswer":{"@type":"Answer","text":"Every pot you own is grown forward to the target year at its own rate. The target minus the sum of those future values is the amount still missing. That missing amount is then spread over the remaining months as a level monthly saving, which itself compounds at your savings rate."}},{"@type":"Question","name":"Why are EPF and other savings entered separately?","acceptedAnswer":{"@type":"Answer","text":"Because they grow at different rates. Cash savings might earn 2%, EPF dividends have been around 5%, and a unit trust may earn more or less. Each pot compounds at the rate you type."}},{"@type":"Question","name":"Are the rates yearly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rates are yearly percentages. The calculator converts them to a monthly rate and compounds every month."}},{"@type":"Question","name":"Does it count money I add every month?","acceptedAnswer":{"@type":"Answer","text":"The monthly amount the page tells you is new money added at the end of each month, growing at the savings rate. Existing pots are grown as one-off balances."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the monthly figure worked out?","acceptedAnswer":{"@type":"Answer","text":"Each pot is grown to the target year with its own rate and its own monthly top-up. The target minus the sum of those grown balances is the gap, and the gap is spread over the remaining months as the extra you must save."}},{"@type":"Question","name":"Do monthly EPF contributions count?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter your monthly EPF contribution on the EPF pot. Because it is added every month and earns the EPF rate, it can cut the extra amount you need to save by a large margin."}},{"@type":"Question","name":"Are the rates yearly?","acceptedAnswer":{"@type":"Answer","text":"Yes, yearly percentages converted to a monthly rate and compounded monthly."}},{"@type":"Question","name":"Does it account for inflation?","acceptedAnswer":{"@type":"Answer","text":"No. A million in twenty years buys less than today. If the target must hold its buying power, enter a bigger figure or use a lower real rate."}}]}</script>
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
@@ -48,8 +53,6 @@
 <main class="wrap">
 
 <section class="tool">
-  <p class="sub" style="margin-top:2px">Your target, your years, your savings, your EPF. It shows what you will have, what is still missing, and the amount to put aside every month.</p>
-
   <div class="seg" id="chips">
     <button data-t="1000000" class="on">1 million</button>
     <button data-t="2000000">2 million</button>
@@ -63,135 +66,132 @@
     <div><label>Years to get there</label><input id="years" type="number" inputmode="numeric" step="1" value="20"></div>
   </div>
 
-  <p class="sub" style="margin:18px 0 8px">Money you already have — each pot grows at its own rate:</p>
+  <div class="sect">Money you already have &amp; money you add every month</div>
 
-  <div class="grid" style="margin-top:0">
-    <div><label>Cash savings now (RM)</label><input id="cash" type="number" inputmode="decimal" step="100" value="0" placeholder="0"></div>
-    <div><label>Yearly growth on cash (%)</label><input id="cashRate" type="number" inputmode="decimal" step="0.1" value="2"></div>
+  <div class="grid">
+    <div><label>Cash savings now (RM)</label><input id="cash" type="number" inputmode="decimal" step="100" value="0"></div>
+    <div><label>Growth on cash (% / yr)</label><input id="cashRate" type="number" inputmode="decimal" step="0.1" value="2"></div>
+    <div><label>Cash you add (RM / month)</label><input id="cashMon" type="number" inputmode="decimal" step="50" value="0"></div>
   </div>
 
-  <p class="note2" style="margin:12px 0 0">EPF, ASB, fixed deposit, unit trust — add as many as you like, give each a name and its own rate:</p>
+  <p class="note2">EPF, ASB, fixed deposit, unit trust — add one row each. Put the balance, the yearly rate, and the amount credited every month.</p>
   <div class="pots" id="pots"></div>
   <button class="addPot" id="addPot">+ Add another savings pot</button>
 
   <div class="acts"><button class="btn reset" id="resetBtn">Reset</button><button class="btn go" id="calcBtn">Calculate</button></div>
 
-  <div class="out" style="margin-top:18px">
+  <div class="out">
     <div class="big" id="needOut">—</div>
     <div class="rows">
       <div class="row"><span>Target</span><span id="tOut">—</span></div>
-      <div class="row"><span>Your money will grow to<b id="bYr"></b></span><span id="growOut">—</span></div>
+      <div class="row"><span>You will own by <span id="bYr">2046</span></span><span id="growOut">—</span></div>
       <div class="row"><span>Still missing</span><span id="gapOut">—</span></div>
-      <div class="row"><span>That is per year</span><span id="yearSaving">—</span></div>
+      <div class="row"><span>Already in each month</span><span id="inOut">—</span></div>
+      <div class="row"><span>Total each month</span><span id="totOut">—</span></div>
     </div>
     <div class="brk" id="brk"></div>
   </div>
-  <p class="note2">The monthly figure is new money saved at the end of each month, growing at your cash savings rate (<span id="cashRateTxt">2</span>%). Change that rate above to see how it moves.</p>
 </section>
 
 <div class="ad tall" data-ad>Advertisement space</div>
 
-<section class="tool" style="margin-top:14px">
-  <h2>On the way there</h2>
-  <p class="sub">Your pots plus the monthly saving, checked every few years.</p>
-  <div class="out" style="background:#fff;border-color:#e0eafa">
-    <div class="rows" id="mileRows" style="gap:9px"></div>
-  </div>
-</section>
+<button class="repbtn" id="repBtn">Report — the maths, the EPF trick &amp; FAQs</button>
+<div class="report" id="report" hidden>
+  <section class="article">
+    <h2>How the number is built</h2>
+    <p>Each pot is grown to the target year at its own rate, and every monthly amount you enter is added on top and earns the same rate as it arrives. The grown balances are then added together. The target minus that total is the gap, and the gap is spread over the remaining months: that is the extra you must put in each month. Because the extra also earns interest, it comes out smaller than the gap divided by the number of months.</p>
 
-<section class="article">
-  <h2>The maths behind the answer</h2>
-  <p>Three things decide whether a million is reachable: what you already own, how long the money has to grow, and how much new money goes in each month. This page treats them separately instead of blending everything into one interest rate. Your cash savings grow at one rate, your EPF at another, and any extra pot — ASB, fixed deposit, a unit trust — at the rate you assign it. Each is compounded month by month up to the target year. The sum of those grown balances is what you would own if you never saved another ringgit.</p>
-  <p>The gap is simply the target minus that sum. It is the only number that has to come out of future saving. Spreading it evenly over the remaining months gives the level monthly amount, and because that new money also earns interest as it arrives, the total needed is smaller than the gap divided by the number of months.</p>
-  <h3>Why splitting the pots matters</h3>
-  <p>Money in EPF has historically earned around 5% a year; money in a savings account earns a fraction of that. If both were averaged into a single 3% line, a plan heavy on EPF would look harder than it is, and a plan heavy on cash would look easier. Naming each pot and typing its own rate keeps the projection honest — including the uncomfortable case where you discover your "5%" pot has been quietly earning 2%.</p>
-  <h3>What is not modelled</h3>
-  <p>Inflation, tax on interest, withdrawals, EPF withdrawal rules at 55, and rates that change over the years. A million in twenty years buys less than a million today; if the target must hold its purchasing power, enter a larger figure or use a lower real rate. The page is arithmetic, not advice.</p>
-</section>
+    <h3>The EPF trick: count the monthly contribution</h3>
+    <p>Most people leave their EPF out of the plan and then wonder why the number looks impossible. If you already put RM 2,300 a month into EPF at 5%, that stream alone can be worth several hundred thousand by the target year. Enter it as a monthly top-up on the EPF row and the extra you need drops immediately — a plan that looked like RM 10,000 a month can fall to RM 7,000 or less, because the EPF money is already being saved for you whether you plan for it or not.</p>
 
-<section class="faq">
-  <h2 style="margin-top:14px">Questions</h2>
-  <details open><summary>How does the calculator work out the gap?</summary><p>Every pot is grown to the target year at its own rate. The target minus the sum of those future values is the amount still missing, and that missing amount is spread over the remaining months as a level monthly saving.</p></details>
-  <details><summary>Why enter EPF separately?</summary><p>Because it grows at a different rate from cash. EPF dividends have been around 5% in recent years, while savings accounts pay far less. Each pot compounds at its own rate.</p></details>
-  <details><summary>Are the rates yearly?</summary><p>Yes. They are converted to a monthly rate and compounded every month.</p></details>
-  <details><summary>Does it include my monthly EPF contribution?</summary><p>Not automatically. Add the monthly amount into the pot's balance each year, or simply enter a slightly higher rate — the calculator grows balances, it does not track payroll deductions.</p></details>
-</section>
+    <h3>Where the money should sit</h3>
+    <p>Cash in a savings account at 2% barely keeps up. Money that can earn 5–6% (EPF, ASB, a low-cost equity fund) does most of the work over twenty years: a ringgit at 6% becomes about 3.2 ringgit in twenty years, while at 2% it becomes only 1.5. Splitting pots is how you see which part of your plan is actually carrying the growth — and where adding a little more would help most.</p>
 
-<div class="ad" data-ad>Advertisement</div>
+    <h3>What is not modelled</h3>
+    <p>Inflation, tax on interest, withdrawals, EPF rules at 55 and rates that change over the years. If the target must hold its buying power, enter a bigger figure or a lower real rate. The page is arithmetic, not advice.</p>
+  </section>
+
+  <section class="faq">
+    <h2 style="margin-top:14px">Questions</h2>
+    <details open><summary>How is the monthly figure worked out?</summary><p>Every pot is grown to the target year with its own rate and its own monthly top-up. The target minus those grown balances is the gap, spread over the remaining months as the extra you must save.</p></details>
+    <details><summary>Do monthly EPF contributions count?</summary><p>Yes, and they matter. Enter the monthly amount on the EPF row: because it is added every month and earns the EPF rate, it cuts the extra you need to find.</p></details>
+    <details><summary>Are the rates yearly?</summary><p>Yes. They are converted to a monthly rate and compounded every month.</p></details>
+    <details><summary>What if I reach the target early?</summary><p>The page says no extra saving is needed and shows how much you would overshoot by.</p></details>
+  </section>
+</div>
+
 <section class="rel"><a href="/compound-interest.html">Compound interest</a><a href="/loan-calculator.html">Loan calculator</a><a href="/salary-calculator.html">Salary calculator</a><a href="/percentage-calculator.html">Percentage calculator</a></section>
 </main>
 <footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/one-million-dream.html">Million Dream</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Results are estimates for guidance only and are not financial, medical or legal advice.</div></div></footer>
 
 <script>
-/* ---------- helpers ---------- */
 function v(id){ var n=parseFloat(document.getElementById(id).value); return isFinite(n)?n:0; }
 function rm(x){ return 'RM ' + Math.round(x).toLocaleString('en-US'); }
-function monthly(rYear){ return rYear/100/12; }          /* yearly % -> monthly rate */
-
-/* future value of a one-off balance */
+function mRate(rYear){ return rYear/100/12; }
+/* one-off balance grown */
 function fvLump(a,r,n){ return a*Math.pow(1+r,n); }
-/* future value of a level end-of-month deposit */
-function fvDeposit(p,r,n){ if(n<=0) return 0; return r===0 ? p*n : p*((Math.pow(1+r,n)-1)/r); }
+/* monthly top-up grown (end of month) */
+function fvMon(p,r,n){ if(n<=0) return 0; return r===0 ? p*n : p*((Math.pow(1+r,n)-1)/r); }
 
-/* ---------- savings pots (repeatable rows) ---------- */
-function addPot(name,amount,rate){
+function addPot(name,amount,rate,mon){
   var row=document.createElement('div');
   row.className='pot';
-  row.innerHTML='<input class="pname" placeholder="Name (EPF, ASB, FD…)" value="'+(name||'')+'">'+
-    '<input class="pamt" type="number" inputmode="decimal" step="100" placeholder="Amount" value="'+(amount||'')+'">'+
-    '<span class="pct"><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'">% / yr</span>'+
-    '<button class="pdel" type="button" aria-label="Remove pot">✕</button>';
+  row.innerHTML=
+    '<div class="top"><input class="pname" placeholder="EPF, ASB, unit trust…" value="'+(name||'')+'">'+
+    '<button class="pdel" type="button" aria-label="Remove">✕</button></div>'+
+    '<div class="cols">'+
+      '<div><label>Balance</label><input class="pamt" type="number" inputmode="decimal" step="100" placeholder="0" value="'+(amount||'')+'"></div>'+
+      '<div><label>% / yr</label><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'"></div>'+
+      '<div><label>+ / month</label><input class="pmon" type="number" inputmode="decimal" step="50" placeholder="0" value="'+(mon||'')+'"></div>'+
+    '</div>';
   row.querySelector('.pdel').onclick=function(){ row.remove(); calc(); };
   row.addEventListener('input',calc);
   document.getElementById('pots').appendChild(row);
-  return row;
 }
-document.getElementById('addPot').onclick=function(){ addPot('',0,5); calc(); };
 
-/* ---------- the calculation ---------- */
 function calc(){
   var T=v('target');
   var yrs=Math.max(0,v('years'));
   var n=Math.round(yrs*12);
-  var cash=v('cash'), cashR=monthly(v('cashRate'));
-  document.getElementById('cashRateTxt').textContent=String(v('cashRate'));
+  var cR=mRate(v('cashRate')), cA=v('cash'), cM=v('cashMon');
 
   var pots=[];
   [].forEach.call(document.querySelectorAll('#pots .pot'),function(row){
     var a=parseFloat(row.querySelector('.pamt').value); if(!isFinite(a)) a=0;
     var r=parseFloat(row.querySelector('.prate').value); if(!isFinite(r)) r=0;
+    var m=parseFloat(row.querySelector('.pmon').value); if(!isFinite(m)) m=0;
     var name=(row.querySelector('.pname').value||'').trim()||'Other savings';
-    pots.push({name:name, amount:a, rate:monthly(r)});
+    pots.push({name:name,a:a,r:mRate(r),m:m});
   });
 
-  /* what everything you already own becomes */
-  var grownCash=fvLump(cash,cashR,n);
-  var grown=grownCash;
-  var brk=[{name:'Cash savings', value:grownCash, kind:'cash'}];
-  pots.forEach(function(p){ var f=fvLump(p.amount,p.rate,n); grown+=f; brk.push({name:p.name,value:f}); });
+  var grownCash=fvLump(cA,cR,n)+fvMon(cM,cR,n);
+  var grownPot=0, monthlyIn=cM, brk=[{name:'Cash savings',value:grownCash}];
+  if(grownCash>0 && cA>0) brk[0].name='Cash savings';
+  pots.forEach(function(p){
+    var f=fvLump(p.a,p.r,n)+fvMon(p.m,p.r,n);
+    grownPot+=f; monthlyIn+=p.m;
+    brk.push({name:p.name,value:f});
+  });
+  var grown=grownCash+grownPot;
 
-  /* the gap and the monthly saving that closes it */
   var gap=T-grown;
-  var pmt=0, ok=false;
-  if(gap<=0){ ok=true; pmt=0; }
-  else if(n>0){ pmt = cashR===0 ? gap/n : gap/((Math.pow(1+cashR,n)-1)/cashR); }
+  var extra=0, ok=false;
+  if(gap<=0){ ok=true; }
+  else if(n>0){ extra = cR===0 ? gap/n : gap/((Math.pow(1+cR,n)-1)/cR); }
 
-  /* headline */
   var big=document.getElementById('needOut');
-  if(!(T>0)){ big.textContent='Enter your target'; }
-  else if(yrs<=0){ big.textContent='Set the years'; }
-  else if(ok){ big.textContent='No monthly saving needed'; }
-  else if(pmt>0){ big.textContent=rm(pmt)+' / month'; }
-  else { big.textContent='—'; }
+  if(!(T>0)) big.textContent='Enter your target';
+  else if(yrs<=0) big.textContent='Set the years';
+  else if(ok) big.textContent='Nothing to add';
+  else big.textContent=rm(extra)+' extra / month';
 
   document.getElementById('tOut').textContent=T>0?rm(T):'—';
-  document.getElementById('bYr').textContent=' by '+(new Date().getFullYear()+Math.round(yrs));
+  document.getElementById('bYr').textContent=String(new Date().getFullYear()+Math.round(yrs));
   document.getElementById('growOut').textContent=rm(grown);
-  var gapOut=document.getElementById('gapOut');
-  gapOut.textContent = (T>0&&yrs>0) ? (gap>0?rm(gap):'Nothing — already covered ('+rm(-gap)+' spare)') : '—';
-  document.getElementById('yearSaving').textContent = pmt>0 ? rm(pmt*12) : '—';
+  document.getElementById('gapOut').textContent=(T>0&&yrs>0)?(gap>0?rm(gap):'Nothing missing'):'—';
+  document.getElementById('inOut').textContent=monthlyIn>0?rm(monthlyIn):'—';
+  document.getElementById('totOut').textContent=(T>0&&yrs>0)?rm(monthlyIn+extra):'—';
 
-  /* breakdown: what each pot turns into */
   var done=document.getElementById('brk'); done.innerHTML='';
   if(T>0){
     brk.forEach(function(b){
@@ -201,30 +201,12 @@ function calc(){
       done.appendChild(d);
     });
   }
-
-  /* year-by-year checkpoints (5 points + final year) */
-  var rows=document.getElementById('mileRows'); rows.innerHTML='';
-  if(T>0&&n>0){
-    var steps=[]; for(var k=1;k<=5;k++){ steps.push(Math.round(yrs*k/5)); }
-    if(steps[steps.length-1]!==Math.round(yrs)) steps.push(Math.round(yrs));
-    var startYear=new Date().getFullYear();
-    steps.forEach(function(yy){
-      var m=yy*12;
-      var total=fvLump(cash,cashR,m);
-      pots.forEach(function(p){ total+=fvLump(p.amount,p.rate,m); });
-      total+=fvDeposit(pmt,cashR,m);
-      var pct=T?Math.round(total/T*100):0;
-      var d=document.createElement('div');
-      d.className='row';
-      d.innerHTML='<span>Year '+(startYear+yy)+' · '+yy+' yr</span><span>'+rm(total)+' &nbsp;<b style="color:'+(pct>=100?'#12805a':'#1c62b8')+'">'+pct+'%</b></span>';
-      rows.appendChild(d);
-    });
-  }else{
-    rows.innerHTML='<div class="row"><span>—</span><span>—</span></div>';
-  }
 }
 
-/* ---------- quick target chips ---------- */
+/* recalculation triggers */
+['target','years','cash','cashRate','cashMon'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',calc);
+});
 [].forEach.call(document.querySelectorAll('#chips button'),function(b){
   b.onclick=function(){
     [].forEach.call(document.querySelectorAll('#chips button'),function(x){x.classList.remove('on');});
@@ -233,28 +215,30 @@ function calc(){
     calc();
   };
 });
-
-/* live recalculation */
-['target','years','cash','cashRate'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',calc);
-});
-
-/* buttons */
-document.getElementById('calcBtn').onclick=function(){ calc(); };
+document.getElementById('calcBtn').onclick=calc;
 document.getElementById('resetBtn').onclick=function(){
   document.getElementById('target').value=1000000;
   document.getElementById('years').value=20;
   document.getElementById('cash').value=0;
   document.getElementById('cashRate').value=2;
+  document.getElementById('cashMon').value=0;
   [].forEach.call(document.querySelectorAll('#chips button'),function(x){x.classList.remove('on');});
   document.querySelector('#chips button[data-t="1000000"]').classList.add('on');
   document.getElementById('pots').innerHTML='';
-  addPot('EPF / KWSP',0,5);
+  addPot('EPF / KWSP',0,5,0);
   calc();
 };
+document.getElementById('addPot').onclick=function(){ addPot('',0,5,0); calc(); };
 
-/* first pot: EPF as the common example */
-addPot('EPF / KWSP',0,5);
+/* report panel */
+document.getElementById('repBtn').onclick=function(){
+  var r=document.getElementById('report');
+  var open = r.hasAttribute('hidden');
+  if(open){ r.removeAttribute('hidden'); this.textContent='Hide the report'; }
+  else { r.setAttribute('hidden',''); this.textContent='Report — the maths, the EPF trick & FAQs'; }
+};
+
+addPot('EPF / KWSP',0,5,0);
 calc();
 </script>
 </body>
