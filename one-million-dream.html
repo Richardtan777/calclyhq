@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#f4f8ff">
 <link rel="canonical" href="https://calclyhq.com/one-million-dream.html">
 <link rel="stylesheet" href="/style.css">
+<style>
+.out .row span:first-child{line-height:1.4}
+.out .row span:last-child{white-space:nowrap;text-align:right}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the monthly figure calculated?","acceptedAnswer":{"@type":"Answer","text":"Future value of a growing annuity: the target is set equal to what your current savings, EPF balance and monthly deposits grow to at the monthly interest rate, and the required monthly amount is solved algebraically."}},{"@type":"Question","name":"Is the interest rate monthly or yearly?","acceptedAnswer":{"@type":"Answer","text":"You enter a yearly rate. The calculator converts it to a monthly rate by dividing by twelve, and compounds every month."}},{"@type":"Question","name":"Can I use any currency?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator works with plain numbers, so ringgit, dollars or any other currency behave the same way."}},{"@type":"Question","name":"Does it include EPF dividends?","acceptedAnswer":{"@type":"Answer","text":"Your EPF balance and monthly contribution are treated as money growing at the interest rate you type. Use the EPF dividend rate — around 5% in recent years — rather than a bank fixed-deposit rate."}}]}</script>
 </head>
@@ -37,22 +41,24 @@
     <div><label>Interest per year (%)</label><input id="rate" type="number" inputmode="decimal" step="0.1" value="3.8"></div>
   </div>
 
+  <div class="out">
+    <div class="big" id="needOut">—</div>
+    <div class="rows">
+      <div class="row"><span>Already saving each month</span><span id="curOut">—</span></div>
+      <div class="row"><span>Extra you still need each month</span><span id="gapOut">—</span></div>
+      <div class="row"><span>Value after <span id="yrTxt">30</span> years</span><span id="projOut">—</span></div>
+      <div class="row"><span>Years to reach it at this saving</span><span id="yrsNeedOut">—</span></div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin:18px 0 10px">Optional — tell it what you already have:</p>
+
   <div class="grid" style="margin-top:12px">
     <div><label>Savings you have now</label><input id="cash" type="number" inputmode="decimal" step="100" value="0"></div>
     <div><label>EPF balance now</label><input id="epf" type="number" inputmode="decimal" step="100" value="0"></div>
     <div><label>Monthly cash saving</label><input id="msave" type="number" inputmode="decimal" step="10" value="0"></div>
     <div><label>Monthly EPF contribution</label><input id="mepf" type="number" inputmode="decimal" step="10" value="0"></div>
     <div><label>Other monthly saving</label><input id="mother" type="number" inputmode="decimal" step="10" value="0"></div>
-  </div>
-
-  <div class="out">
-    <div class="big" id="needOut">—</div>
-    <div class="rows">
-      <div class="row"><span>You are already saving (monthly total)</span><span id="curOut">—</span></div>
-      <div class="row"><span>Extra you still need each month</span><span id="gapOut">—</span></div>
-      <div class="row"><span>Where you land in <span id="yrTxt">30</span> years at this rate</span><span id="projOut">—</span></div>
-      <div class="row"><span>Years needed at your current saving</span><span id="yrsNeedOut">—</span></div>
-    </div>
   </div>
 </section>
 
@@ -101,14 +107,12 @@ function main(){
   var PM=val('msave')+val('mepf')+val('mother');
   var r=R/12, m=Math.max(0,Y*12);
 
-  // growth factor for the lump sum, and the annuity factor for monthly deposits
   var g, af;
   if(r===0){ g=1; af=m; } else { g=Math.pow(1+r,m); af=(g-1)/r; }
   var fvPV=PV*g;
   var need = (m>0 && af>0) ? (T-fvPV)/af : NaN;
   var projected = fvPV + PM*af;
 
-  // years needed at the current monthly saving
   var yrs=-1;
   if(r===0){ yrs = (PM>0)?((T-PV)/PM)/12 : Infinity; }
   else{
@@ -119,12 +123,11 @@ function main(){
 
   $('needOut').textContent = num2(need) + ' / month';
   $('curOut').textContent = num2(PM);
-  $('gapOut').textContent = num2(need-PM) + (need-PM>0?' short':' — you are ahead');
+  $('gapOut').textContent = num2(need-PM) + (need-PM>0?' short':' spare');
   $('projOut').textContent = num(projected);
   $('yrTxt').textContent = Y;
   $('yrsNeedOut').textContent = isFinite(yrs) && yrs>0 ? (yrs>100?'over 100 years':yrs.toFixed(1)+' years') : (yrs===0?'already there':'never at this rate');
 
-  // milestones: about five checkpoints plus the final year
   var rows=$('mileRows'); rows.innerHTML='';
   var step=Math.max(1,Math.floor(Y/5));
   var pts=[];
