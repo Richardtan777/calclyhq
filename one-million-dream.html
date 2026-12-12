@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Million Dream Calculator — How Much to Save Each Month to Reach 1M</title>
+<meta name="description" content="Pick a target (1 million, 2 million, 10 million), your years and interest rate, add your savings, EPF and monthly deposits — see exactly what you must save each month to get there.">
+<meta name="theme-color" content="#f4f8ff">
+<link rel="canonical" href="https://calclyhq.com/one-million-dream.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the monthly figure calculated?","acceptedAnswer":{"@type":"Answer","text":"Future value of a growing annuity: the target is set equal to what your current savings, EPF balance and monthly deposits grow to at the monthly interest rate, and the required monthly amount is solved algebraically."}},{"@type":"Question","name":"Is the interest rate monthly or yearly?","acceptedAnswer":{"@type":"Answer","text":"You enter a yearly rate. The calculator converts it to a monthly rate by dividing by twelve, and compounds every month."}},{"@type":"Question","name":"Can I use any currency?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator works with plain numbers, so ringgit, dollars or any other currency behave the same way."}},{"@type":"Question","name":"Does it include EPF dividends?","acceptedAnswer":{"@type":"Answer","text":"Your EPF balance and monthly contribution are treated as money growing at the interest rate you type. Use the EPF dividend rate — around 5% in recent years — rather than a bank fixed-deposit rate."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
+  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="crumb"><a href="/">Home</a> / One Million Dream</div>
+
+<section class="tool">
+  <h2>One Million Dream</h2>
+  <p class="sub">Set the amount you want, the years you give yourself, and the interest you expect. It tells you what to save every month.</p>
+
+  <div class="seg" id="chips">
+    <button data-t="1000000" class="on">1 million</button>
+    <button data-t="2000000">2 million</button>
+    <button data-t="3000000">3 million</button>
+    <button data-t="5000000">5 million</button>
+    <button data-t="10000000">10 million</button>
+  </div>
+
+  <div class="grid">
+    <div><label>Your target amount</label><input id="target" type="number" inputmode="decimal" step="1000" value="1000000"></div>
+    <div><label>Years to get there</label><input id="years" type="number" inputmode="numeric" step="1" value="30"></div>
+    <div><label>Interest per year (%)</label><input id="rate" type="number" inputmode="decimal" step="0.1" value="3.8"></div>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+    <div><label>Savings you have now</label><input id="cash" type="number" inputmode="decimal" step="100" value="0"></div>
+    <div><label>EPF balance now</label><input id="epf" type="number" inputmode="decimal" step="100" value="0"></div>
+    <div><label>Monthly cash saving</label><input id="msave" type="number" inputmode="decimal" step="10" value="0"></div>
+    <div><label>Monthly EPF contribution</label><input id="mepf" type="number" inputmode="decimal" step="10" value="0"></div>
+    <div><label>Other monthly saving</label><input id="mother" type="number" inputmode="decimal" step="10" value="0"></div>
+  </div>
+
+  <div class="out">
+    <div class="big" id="needOut">—</div>
+    <div class="rows">
+      <div class="row"><span>You are already saving (monthly total)</span><span id="curOut">—</span></div>
+      <div class="row"><span>Extra you still need each month</span><span id="gapOut">—</span></div>
+      <div class="row"><span>Where you land in <span id="yrTxt">30</span> years at this rate</span><span id="projOut">—</span></div>
+      <div class="row"><span>Years needed at your current saving</span><span id="yrsNeedOut">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" style="margin-top:14px">
+  <h2>Your progress, year by year</h2>
+  <p class="sub">Starting with what you have now, at the target monthly saving.</p>
+  <div class="out" style="background:#fff;border-color:#e0eafa">
+    <div class="rows" id="mileRows" style="gap:9px"></div>
+  </div>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+
+<section class="article">
+  <h2>Why the monthly number is smaller than you expect</h2>
+  <p>Because the money you already have keeps earning. A million is not reached by saving a million — it is reached by letting a modest monthly amount compound for decades. At 3.8% a year over 30 years, 1,000,000 needs roughly 1,500 a month if you start with nothing. Raise the rate to 5% and the same target needs about 1,200. Cut the horizon to 20 years and it jumps to over 2,800. The rate and the years matter far more than the target itself.</p>
+  <h3>The three levers</h3>
+  <p>Target, time and rate. Changing the target moves the answer proportionally. Changing the years moves it drastically, because compound growth is exponential — the last five years of a 30-year plan often add more than the first ten. Changing the rate by one percentage point can shift the monthly figure by hundreds, which is why the calculator asks you to type the rate instead of assuming one.</p>
+  <h3>EPF and other holdings</h3>
+  <p>Your existing balance and your monthly EPF contribution are treated exactly like cash savings: they grow at the rate you enter. Use the EPF dividend rate (around 5% in recent years) for a plan built mainly on EPF, and a lower fixed-deposit rate for money sitting in a bank. Mixing the two is only realistic if you split the calculation into two runs and add the results.</p>
+  <h3>What this does not model</h3>
+  <p>Inflation, tax on interest, withdrawals, and rates that change over time are not included. A million in thirty years will not buy what a million buys today — if you want the target to hold its purchasing power, enter a larger number, or assume a lower real rate. The calculator is arithmetic, not advice.</p>
+</section>
+
+<section class="faq">
+  <h2 style="margin-top:14px">Questions</h2>
+  <details open><summary>How is the monthly figure calculated?</summary><p>The target is set equal to what your current savings, EPF balance and monthly deposits grow to at the monthly interest rate; the required monthly amount is then solved algebraically from the future-value-of-annuity formula.</p></details>
+  <details><summary>Is the interest rate monthly or yearly?</summary><p>You enter a yearly rate. It is divided by twelve and compounded monthly.</p></details>
+  <details><summary>Can I use any currency?</summary><p>Yes. The calculator works with plain numbers, so ringgit, dollars or any other currency behave identically.</p></details>
+  <details><summary>Does it include EPF dividends?</summary><p>Your EPF balance and monthly contribution grow at the rate you type. Enter the EPF dividend rate rather than a bank rate for EPF money.</p></details>
+</section>
+
+<div class="ad" data-ad>Advertisement</div>
+<section class="rel"><a href="/compound-interest.html">Compound interest</a><a href="/loan-calculator.html">Loan calculator</a><a href="/salary-calculator.html">Salary calculator</a><a href="/percentage-calculator.html">Percentage calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/one-million-dream.html">Million Dream</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Results are estimates for guidance only and are not financial, medical or legal advice.</div></div></footer>
+<script>
+function $(i){return document.getElementById(i);}
+function val(i){var v=parseFloat($(i).value);return isNaN(v)?0:v;}
+function num(x){if(!isFinite(x))return '—';var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');return (x<0?'-':'')+s;}
+function num2(x){if(!isFinite(x))return '—';return Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+
+function main(){
+  var T=val('target'), Y=val('years'), R=val('rate')/100;
+  var PV=val('cash')+val('epf');
+  var PM=val('msave')+val('mepf')+val('mother');
+  var r=R/12, m=Math.max(0,Y*12);
+
+  // growth factor for the lump sum, and the annuity factor for monthly deposits
+  var g, af;
+  if(r===0){ g=1; af=m; } else { g=Math.pow(1+r,m); af=(g-1)/r; }
+  var fvPV=PV*g;
+  var need = (m>0 && af>0) ? (T-fvPV)/af : NaN;
+  var projected = fvPV + PM*af;
+
+  // years needed at the current monthly saving
+  var yrs=-1;
+  if(r===0){ yrs = (PM>0)?((T-PV)/PM)/12 : Infinity; }
+  else{
+    var A=PV+PM/r;
+    if(A>0){ var ratio=(T+PM/r)/A; yrs = ratio>0 ? Math.log(ratio)/Math.log(1+r)/12 : Infinity; }
+    else { yrs = Infinity; }
+  }
+
+  $('needOut').textContent = num2(need) + ' / month';
+  $('curOut').textContent = num2(PM);
+  $('gapOut').textContent = num2(need-PM) + (need-PM>0?' short':' — you are ahead');
+  $('projOut').textContent = num(projected);
+  $('yrTxt').textContent = Y;
+  $('yrsNeedOut').textContent = isFinite(yrs) && yrs>0 ? (yrs>100?'over 100 years':yrs.toFixed(1)+' years') : (yrs===0?'already there':'never at this rate');
+
+  // milestones: about five checkpoints plus the final year
+  var rows=$('mileRows'); rows.innerHTML='';
+  var step=Math.max(1,Math.floor(Y/5));
+  var pts=[];
+  for(var y=step;y<Y;y+=step) pts.push(y);
+  pts.push(Y);
+  for(var i=0;i<pts.length;i++){
+    var yr=pts[i], mm=yr*12, gg=r===0?1:Math.pow(1+r,mm), aa=r===0?mm:(gg-1)/r;
+    var bal=PV*gg + PM*aa;
+    var pctv=T>0?Math.min(100,bal/T*100):0;
+    var d=document.createElement('div'); d.className='row';
+    d.innerHTML='<span>Year '+yr+'</span><span>'+num(bal)+' &nbsp;<small style="color:#8fa2bb">('+pctv.toFixed(0)+'%)</small></span>';
+    rows.appendChild(d);
+  }
+}
+
+['target','years','rate','cash','epf','msave','mepf','mother'].forEach(function(id){
+  $(id).addEventListener('input',main);
+});
+document.querySelectorAll('#chips button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#chips button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); $('target').value=b.getAttribute('data-t'); main();
+  });
+});
+main();
+</script>
+</body>
+</html>

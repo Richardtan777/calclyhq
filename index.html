@@ -3,11 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calcly HQ — 10 Free Calculators in One App (Loan, BMI, Tax, Salary…)</title>
-<meta name="description" content="Ten free browser calculators — loan, BMI, percentage, units, dates, growth, discount, tax, salary and age. Nothing leaves your device.">
+<title>Calcly HQ — 11 Free Calculators in One App (Loan, BMI, Tax, Million Dream…)</title>
+<meta name="description" content="Eleven free calculators: loan, BMI, percentage, units, dates, growth, discount, tax, salary, age and the One Million Dream planner. Nothing leaves your device.">
 <meta name="theme-color" content="#f4f8ff">
 <link rel="canonical" href="https://calclyhq.com/">
 <link rel="stylesheet" href="/style.css">
+<!-- icon grid for this page only -->
+<style>
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px;padding:22px 0 6px}
+@media(min-width:620px){.igrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}}
+.itile{display:block;text-align:center;text-decoration:none}
+.itile:hover{text-decoration:none}
+.iic{width:66px;height:66px;margin:0 auto 9px;border-radius:17px;display:grid;place-items:center;font-size:31px;line-height:1;
+ border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 22px -12px rgba(16,52,110,.5),0 1px 0 rgba(255,255,255,.6) inset;
+ transition:transform .16s ease,box-shadow .16s ease}
+.itile:hover .iic{transform:translateY(-3px);box-shadow:0 16px 28px -14px rgba(16,52,110,.55),0 1px 0 rgba(255,255,255,.7) inset}
+.itile:active .iic{transform:scale(.95)}
+.lbl{display:block;font-size:13px;font-weight:700;color:#16283d;line-height:1.35}
+.i-loan{background:linear-gradient(155deg,#63d68b,#22b45f)}
+.i-bmi{background:linear-gradient(155deg,#7fc4ff,#2f86f0)}
+.i-pct{background:linear-gradient(155deg,#b39bff,#6b4ce6)}
+.i-unit{background:linear-gradient(155deg,#ffc46b,#f2900a)}
+.i-date{background:linear-gradient(155deg,#ff8fa6,#ef3d5c)}
+.i-growth{background:linear-gradient(155deg,#5fdcc4,#00a878)}
+.i-disc{background:linear-gradient(155deg,#ffd166,#f2a007)}
+.i-tax{background:linear-gradient(155deg,#8fa8ff,#4a63e0)}
+.i-salary{background:linear-gradient(155deg,#c9a97b,#8d6b3f)}
+.i-age{background:linear-gradient(155deg,#ffa8c8,#f0559a)}
+.i-mil{background:linear-gradient(155deg,#ffe27a,#f0a800)}
+@media(max-width:560px){
+ .igrid{gap:18px 8px;padding:18px 0 4px}
+ .iic{width:60px;height:60px;font-size:28px;border-radius:15px}
+ .lbl{font-size:12px}
+}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -17,96 +46,36 @@
 
 <main class="wrap">
 
-<section class="hero">
-  <h1>Ten calculators, one app.</h1>
-  <p>Tap a button — the calculator opens straight away. Free, no account, and the numbers you type never leave your browser.</p>
-</section>
-
-<!-- all ten calculators: 5 buttons on each of two rows -->
-<section class="launch">
-  <div class="lgrid">
-    <a class="lb" href="/loan-calculator.html"><span class="lbi">🏦</span>Loan</a>
-    <a class="lb" href="/bmi-calculator.html"><span class="lbi">⚖️</span>BMI</a>
-    <a class="lb" href="/percentage-calculator.html"><span class="lbi">％</span>Percent</a>
-    <a class="lb" href="/unit-converter.html"><span class="lbi">📐</span>Units</a>
-    <a class="lb" href="/date-calculator.html"><span class="lbi">📅</span>Dates</a>
-    <a class="lb" href="/compound-interest.html"><span class="lbi">📈</span>Growth</a>
-    <a class="lb" href="/discount-calculator.html"><span class="lbi">🏷️</span>Discount</a>
-    <a class="lb" href="/tax-calculator.html"><span class="lbi">🧾</span>Tax</a>
-    <a class="lb" href="/salary-calculator.html"><span class="lbi">💼</span>Salary</a>
-    <a class="lb" href="/age-calculator.html"><span class="lbi">🎂</span>Age</a>
-  </div>
+<!-- every calculator as an app-style tile: the first screen is the whole list -->
+<section class="igrid">
+  <a class="itile" href="/loan-calculator.html"><span class="iic i-loan">🏦</span><span class="lbl">Loan</span></a>
+  <a class="itile" href="/bmi-calculator.html"><span class="iic i-bmi">⚖️</span><span class="lbl">BMI</span></a>
+  <a class="itile" href="/percentage-calculator.html"><span class="iic i-pct">％</span><span class="lbl">Percent</span></a>
+  <a class="itile" href="/unit-converter.html"><span class="iic i-unit">📐</span><span class="lbl">Units</span></a>
+  <a class="itile" href="/date-calculator.html"><span class="iic i-date">📅</span><span class="lbl">Dates</span></a>
+  <a class="itile" href="/compound-interest.html"><span class="iic i-growth">📈</span><span class="lbl">Growth</span></a>
+  <a class="itile" href="/discount-calculator.html"><span class="iic i-disc">🏷️</span><span class="lbl">Discount</span></a>
+  <a class="itile" href="/tax-calculator.html"><span class="iic i-tax">🧾</span><span class="lbl">Tax</span></a>
+  <a class="itile" href="/salary-calculator.html"><span class="iic i-salary">💼</span><span class="lbl">Salary</span></a>
+  <a class="itile" href="/age-calculator.html"><span class="iic i-age">🎂</span><span class="lbl">Age</span></a>
+  <a class="itile" href="/one-million-dream.html"><span class="iic i-mil">💰</span><span class="lbl">Million Dream</span></a>
 </section>
 
 <div class="ad" data-ad>Advertisement</div>
 
-<section class="hub">
-  <a class="card" href="/loan-calculator.html">
-    <span class="ic">🏦</span>
-    <h3>Loan &amp; Instalment Calculator</h3>
-    <p>Monthly payment, total interest and full cost — with both reducing balance and flat rate, the two methods Malaysian banks actually use.</p>
-  </a>
-  <a class="card" href="/bmi-calculator.html">
-    <span class="ic">⚖️</span>
-    <h3>BMI Calculator</h3>
-    <p>Body mass index in metric or imperial, with the WHO categories and the Asian cut-off points that differ from them.</p>
-  </a>
-  <a class="card" href="/percentage-calculator.html">
-    <span class="ic">％</span>
-    <h3>Percentage Calculator</h3>
-    <p>Three modes in one box: X% of Y, X is what percent of Y, and percentage increase or decrease between two values.</p>
-  </a>
-  <a class="card" href="/unit-converter.html">
-    <span class="ic">📐</span>
-    <h3>Unit Converter</h3>
-    <p>Length, weight, volume and temperature. Exact conversion factors, updated as you type — no rounding surprises.</p>
-  </a>
-  <a class="card" href="/date-calculator.html">
-    <span class="ic">📅</span>
-    <h3>Date Calculator</h3>
-    <p>Days between two dates, or the date after adding or subtracting a number of days — including the weekend it lands on.</p>
-  </a>
-  <a class="card" href="/compound-interest.html">
-    <span class="ic">📈</span>
-    <h3>Compound Interest Calculator</h3>
-    <p>What a lump sum plus monthly contributions grows to, with total contributed and interest earned shown separately.</p>
-  </a>
-  <a class="card" href="/discount-calculator.html">
-    <span class="ic">🏷️</span>
-    <h3>Discount Calculator</h3>
-    <p>Percent off, sale price and money saved — with stacked discounts combined correctly and sales tax handled on the reduced price.</p>
-  </a>
-  <a class="card" href="/tax-calculator.html">
-    <span class="ic">🧾</span>
-    <h3>Sales Tax / VAT Calculator</h3>
-    <p>Add tax to a net price, or strip the tax out of a tax-inclusive total the correct way — divide, don't subtract.</p>
-  </a>
-  <a class="card" href="/salary-calculator.html">
-    <span class="ic">💼</span>
-    <h3>Salary Calculator</h3>
-    <p>Hourly, weekly, monthly and yearly pay converted in one step, plus what a raise actually adds to each month.</p>
-  </a>
-  <a class="card" href="/age-calculator.html">
-    <span class="ic">🎂</span>
-    <h3>Age Calculator</h3>
-    <p>Exact age in years, months and days from a date of birth, with totals in months and days and a countdown to the next birthday.</p>
-  </a>
-</section>
-
 <section class="article">
-  <h2>Why these ten</h2>
-  <p>Most calculator sites are a wall of ads around a single input box. Calcly HQ is built the other way round: a small number of tools that people actually use monthly — a car or housing loan, a body-weight check, a discount on a quotation, a supplier's imperial measurement, a delivery deadline, a savings plan, the tax line on an invoice, the hourly rate behind a job offer, the exact age on a form — each with enough explanation that you can check the answer yourself instead of trusting a black box.</p>
-  <p>Every calculation runs in your browser with plain JavaScript. Nothing is posted to a server, and there is no account to create. If you reload the page offline, the tools still work once they have been loaded.</p>
+  <h2>Why these eleven</h2>
+  <p>Most calculator sites are a wall of ads around a single input box. Calcly HQ is built the other way round: a small number of tools that people actually use monthly — a car or housing loan, a body-weight check, a discount on a quotation, a supplier's imperial measurement, a delivery deadline, a savings plan, the tax line on an invoice, the hourly rate behind a job offer, the exact age on a form, and the one number worth planning for years ahead: the amount you want to be worth. Each page states its formula, so you can check the answer instead of trusting a black box.</p>
+  <p>Every calculation runs in your browser with plain JavaScript. Nothing is posted to a server, and there is no account to create.</p>
   <h3>Accuracy policy</h3>
-  <p>Formulas are stated on each page, together with the assumptions behind them. We do not adjust results to look nicer, and we flag where a real-world figure will differ — for example a bank's stamp duty, insurance or processing fee, or a tax rate that has changed since the page was written. For rates that move, the tool takes whatever rate you type rather than hard-coding one.</p>
+  <p>Formulas are stated on each page together with their assumptions. Results are not adjusted to look nicer, and where a real-world figure will differ — a bank's stamp duty, insurance or processing fee, a tax rate that has changed — the page says so. For rates that move, the tool takes whatever rate you type rather than hard-coding one.</p>
 </section>
 
 <section class="faq">
   <h2 style="margin-top:14px">Frequently asked</h2>
-  <details open><summary>Are these calculators free?</summary><p>Yes. All ten tools are free, with no usage limit and no account. The site is supported by advertising.</p></details>
+  <details open><summary>Are these calculators free?</summary><p>Yes. All eleven tools are free, with no usage limit and no account. The site is supported by advertising.</p></details>
   <details><summary>Is anything I type sent to a server?</summary><p>No. The maths runs inside your browser. Values are not stored, logged or transmitted.</p></details>
   <details><summary>Can I use them on a phone?</summary><p>Yes — the layout is built for small screens, and the inputs use the numeric keypad where a number is expected.</p></details>
-  <details><summary>Are the results financial or medical advice?</summary><p>No. Loan figures are estimates of principal and interest only, BMI is a screening number rather than a diagnosis, and the tax tool is arithmetic only. Confirm with your bank, lender, doctor or accountant.</p></details>
 </section>
 
 <div class="ad" data-ad>Advertisement</div>
@@ -114,7 +83,7 @@
 </main>
 
 <footer><div class="wrap">
-  <div class="fl"><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
+  <div class="fl"><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/one-million-dream.html">Million Dream</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
   <div class="note">© 2026 Calcly HQ. Results are estimates for guidance only and are not financial, medical or legal advice. Always confirm figures with your bank, lender or doctor.</div>
 </div></footer>
 </body>
