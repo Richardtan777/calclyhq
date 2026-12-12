@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#f4f8ff">
 <link rel="canonical" href="https://calclyhq.com/">
 <link rel="stylesheet" href="/style.css">
-<!-- icon grid for this page only -->
 <style>
+/* ---- home-only: app icon grid + settings drawer ---- */
 .igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px;padding:22px 0 6px}
 @media(min-width:620px){.igrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}}
-.itile{display:block;text-align:center;text-decoration:none}
+.itile{position:relative;display:block;text-align:center;text-decoration:none}
 .itile:hover{text-decoration:none}
-.iic{width:66px;height:66px;margin:0 auto 9px;border-radius:17px;display:grid;place-items:center;font-size:31px;line-height:1;
+.iic{color:#fff;width:66px;height:66px;margin:0 auto 9px;border-radius:17px;display:grid;place-items:center;font-size:31px;line-height:1;
  border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 22px -12px rgba(16,52,110,.5),0 1px 0 rgba(255,255,255,.6) inset;
  transition:transform .16s ease,box-shadow .16s ease}
 .itile:hover .iic{transform:translateY(-3px);box-shadow:0 16px 28px -14px rgba(16,52,110,.55),0 1px 0 rgba(255,255,255,.7) inset}
@@ -31,34 +31,142 @@
 .i-salary{background:linear-gradient(155deg,#c9a97b,#8d6b3f)}
 .i-age{background:linear-gradient(155deg,#ffa8c8,#f0559a)}
 .i-mil{background:linear-gradient(155deg,#ffe27a,#f0a800)}
+/* pinned star */
+.itile .star{position:absolute;top:-4px;right:calc(50% - 36px);font-size:12px;line-height:1;display:none}
+.itile.pin .star{display:block}
+
+/* ---- theme presets (they change the accent of this page) ---- */
+body{--mk1:#66b6ff;--mk2:#1f6fe0}
+.mark{background:linear-gradient(150deg,var(--mk1),var(--mk2))!important}
+body.th-mint{--bg:#effaf5;--acc:#00a878;--acc-deep:#007f5c;--acc-soft:#e7f8f1;--mk1:#63dcc0;--mk2:#00a878}
+body.th-grape{--bg:#f5f2ff;--acc:#6b4ce6;--acc-deep:#4f34bd;--acc-soft:#efeaff;--mk1:#a58bff;--mk2:#6b4ce6}
+body.th-sunset{--bg:#fff6ee;--acc:#f2740a;--acc-deep:#c25a02;--acc-soft:#fff1e5;--mk1:#ffb066;--mk2:#f2740a}
+body.th-ocean{--bg:#eef4ff;--acc:#0b4fbf;--acc-deep:#083a8c;--acc-soft:#e8f0ff;--mk1:#5c9cff;--mk2:#0b4fbf}
+body.th-graphite{--bg:#f0f2f6;--acc:#3b4a5e;--acc-deep:#22303f;--acc-soft:#eceff4;--mk1:#8ea3ba;--mk2:#3b4a5e}
+
+/* ---- layout options ---- */
+.igrid.l4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+.igrid.l4 .iic{width:56px;height:56px;font-size:26px}
+.igrid.l4 .lbl{font-size:11.5px}
+.igrid.list{grid-template-columns:1fr;gap:8px;padding:16px 0 6px}
+.igrid.list .itile{display:flex;align-items:center;gap:13px;text-align:left;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-1)}
+.igrid.list .iic{width:46px;height:46px;font-size:22px;margin:0;border-radius:12px}
+.igrid.list .lbl{font-size:14.5px}
+.igrid.list .itile .star{position:static;margin-left:auto}
+/* mono icons: every tile takes the chosen colour */
+body.icons-mono .iic{background:linear-gradient(155deg,var(--mk1),var(--mk2))!important}
+
+/* ---- hamburger + drawer ---- */
+.menuBtn{width:44px;height:44px;margin-right:10px;border-radius:12px;border:1px solid #dbe8f9;background:#fff;
+  display:grid;place-items:center;gap:4px;cursor:pointer;box-shadow:0 1px 2px rgba(16,52,110,.06);padding:0}
+.menuBtn i{display:block;width:18px;height:2px;border-radius:2px;background:#22374f;margin:2px 0}
+.menuBtn:active{transform:scale(.96)}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(12,26,45,.42)}
+.drawer .sheet{position:absolute;top:0;left:0;bottom:0;width:min(340px,86vw);background:#fff;
+  box-shadow:0 20px 60px rgba(12,26,45,.25);padding:16px 18px 26px;overflow-y:auto;
+  animation:slideIn .18s ease}
+@keyframes slideIn{from{transform:translateX(-12px);opacity:.4}to{transform:none;opacity:1}}
+.drawer h3{margin:0;font-size:17px;letter-spacing:-.3px}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.drawer .x{border:0;background:#f1f5fb;width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer;color:#4a6076}
+.dsec{margin-top:18px}
+.dsec>b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a8ba4;margin-bottom:9px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;
+  box-shadow:0 4px 10px -6px rgba(16,52,110,.6)}
+.sw button[aria-pressed="true"]{border-color:#16283d;box-shadow:0 0 0 3px #fff inset,0 4px 10px -6px rgba(16,52,110,.6)}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.segs button{flex:1 1 auto;min-height:40px;padding:0 12px;border-radius:11px;border:1px solid #dbe8f9;background:#fff;
+  font-family:inherit;font-size:13px;font-weight:600;color:#22374f;cursor:pointer}
+.segs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--mk1),var(--mk2));border-color:var(--mk2);color:#fff}
+.favlist{display:grid;gap:6px}
+.favrow{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #eef3fb;border-radius:11px;
+  background:#fff;font-size:15px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:#22374f}
+.favrow .e{font-size:17px}
+.favrow .s{margin-left:auto;font-size:15px;color:#c7d3e2}
+.favrow[aria-pressed="true"]{border-color:#f3d489;background:#fffdf2}
+.favrow[aria-pressed="true"] .s{color:#f0a800}
+.reset{width:100%;margin-top:20px;min-height:42px;border-radius:11px;border:1px solid #dbe8f9;background:#fff;
+  font-family:inherit;font-size:13.5px;font-weight:600;color:#22374f;cursor:pointer}
+.hint{font-size:11.5px;color:#94a6bd;margin:8px 0 0;line-height:1.5}
 @media(max-width:560px){
  .igrid{gap:18px 8px;padding:18px 0 4px}
  .iic{width:60px;height:60px;font-size:28px;border-radius:15px}
  .lbl{font-size:12px}
+ .itile .star{right:calc(50% - 32px)}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
+  <button class="menuBtn" id="menuBtn" aria-label="Settings"><i></i><i></i><i></i></button>
   <div class="logo"><span class="mark">C</span>Calcly HQ</div>
 </div></div></header>
 
+<!-- settings drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-label="Settings">
+    <div class="dhead"><h3>Settings</h3><button class="x" id="closeDrawer" aria-label="Close">✕</button></div>
+    <p class="hint">Saved on this phone only. Change it any time.</p>
+
+    <div class="dsec">
+      <b>Colour</b>
+      <div class="sw" id="swRow">
+        <button data-theme="lightblue" style="background:linear-gradient(145deg,#66b6ff,#1f6fe0)" aria-pressed="true"></button>
+        <button data-theme="ocean" style="background:linear-gradient(145deg,#5c9cff,#0b4fbf)"></button>
+        <button data-theme="mint" style="background:linear-gradient(145deg,#63dcc0,#00a878)"></button>
+        <button data-theme="grape" style="background:linear-gradient(145deg,#a58bff,#6b4ce6)"></button>
+        <button data-theme="sunset" style="background:linear-gradient(145deg,#ffb066,#f2740a)"></button>
+        <button data-theme="graphite" style="background:linear-gradient(145deg,#8ea3ba,#3c4a5c)"></button>
+      </div>
+    </div>
+
+    <div class="dsec">
+      <b>Icons</b>
+      <div class="segs" id="iconRow">
+        <button data-icons="color" aria-pressed="true">Colourful</button>
+        <button data-icons="mono">One colour</button>
+      </div>
+    </div>
+
+    <div class="dsec">
+      <b>Layout</b>
+      <div class="segs" id="layRow">
+        <button data-lay="3" aria-pressed="true">3 a row</button>
+        <button data-lay="4">4 a row</button>
+        <button data-lay="list">List</button>
+      </div>
+    </div>
+
+    <div class="dsec">
+      <b>Favourites (tap to pin to the top)</b>
+      <div class="favlist" id="favList"></div>
+    </div>
+
+    <button class="reset" id="resetBtn">Reset to default</button>
+  </div>
+</div>
+
 <main class="wrap">
 
-<!-- every calculator as an app-style tile: the first screen is the whole list -->
-<section class="igrid">
-  <a class="itile" href="/loan-calculator.html"><span class="iic i-loan">🏦</span><span class="lbl">Loan</span></a>
-  <a class="itile" href="/bmi-calculator.html"><span class="iic i-bmi">⚖️</span><span class="lbl">BMI</span></a>
-  <a class="itile" href="/percentage-calculator.html"><span class="iic i-pct">％</span><span class="lbl">Percent</span></a>
-  <a class="itile" href="/unit-converter.html"><span class="iic i-unit">📐</span><span class="lbl">Units</span></a>
-  <a class="itile" href="/date-calculator.html"><span class="iic i-date">📅</span><span class="lbl">Dates</span></a>
-  <a class="itile" href="/compound-interest.html"><span class="iic i-growth">📈</span><span class="lbl">Growth</span></a>
-  <a class="itile" href="/discount-calculator.html"><span class="iic i-disc">🏷️</span><span class="lbl">Discount</span></a>
-  <a class="itile" href="/tax-calculator.html"><span class="iic i-tax">🧾</span><span class="lbl">Tax</span></a>
-  <a class="itile" href="/salary-calculator.html"><span class="iic i-salary">💼</span><span class="lbl">Salary</span></a>
-  <a class="itile" href="/age-calculator.html"><span class="iic i-age">🎂</span><span class="lbl">Age</span></a>
-  <a class="itile" href="/one-million-dream.html"><span class="iic i-mil">💰</span><span class="lbl">Million Dream</span></a>
+<!-- every calculator as an app-style tile; pinned ones come first -->
+<section class="igrid" id="grid">
+  <a class="itile" data-id="loan" href="/loan-calculator.html"><span class="iic i-loan">🏦</span><span class="lbl">Loan</span><span class="star">★</span></a>
+  <a class="itile" data-id="bmi" href="/bmi-calculator.html"><span class="iic i-bmi">⚖️</span><span class="lbl">BMI</span><span class="star">★</span></a>
+  <a class="itile" data-id="pct" href="/percentage-calculator.html"><span class="iic i-pct">％</span><span class="lbl">Percent</span><span class="star">★</span></a>
+  <a class="itile" data-id="unit" href="/unit-converter.html"><span class="iic i-unit">📐</span><span class="lbl">Units</span><span class="star">★</span></a>
+  <a class="itile" data-id="date" href="/date-calculator.html"><span class="iic i-date">📅</span><span class="lbl">Dates</span><span class="star">★</span></a>
+  <a class="itile" data-id="growth" href="/compound-interest.html"><span class="iic i-growth">📈</span><span class="lbl">Growth</span><span class="star">★</span></a>
+  <a class="itile" data-id="disc" href="/discount-calculator.html"><span class="iic i-disc">🏷️</span><span class="lbl">Discount</span><span class="star">★</span></a>
+  <a class="itile" data-id="tax" href="/tax-calculator.html"><span class="iic i-tax">🧾</span><span class="lbl">Tax</span><span class="star">★</span></a>
+  <a class="itile" data-id="salary" href="/salary-calculator.html"><span class="iic i-salary">💼</span><span class="lbl">Salary</span><span class="star">★</span></a>
+  <a class="itile" data-id="age" href="/age-calculator.html"><span class="iic i-age">🎂</span><span class="lbl">Age</span><span class="star">★</span></a>
+  <a class="itile" data-id="mil" href="/one-million-dream.html"><span class="iic i-mil">💰</span><span class="lbl">Million Dream</span><span class="star">★</span></a>
 </section>
 
 <div class="ad" data-ad>Advertisement</div>
@@ -75,7 +183,7 @@
   <h2 style="margin-top:14px">Frequently asked</h2>
   <details open><summary>Are these calculators free?</summary><p>Yes. All eleven tools are free, with no usage limit and no account. The site is supported by advertising.</p></details>
   <details><summary>Is anything I type sent to a server?</summary><p>No. The maths runs inside your browser. Values are not stored, logged or transmitted.</p></details>
-  <details><summary>Can I use them on a phone?</summary><p>Yes — the layout is built for small screens, and the inputs use the numeric keypad where a number is expected.</p></details>
+  <details><summary>Can I change the colours and layout?</summary><p>Yes — tap the ☰ button in the top-left corner to pick a colour, choose how many icons sit on a row, switch to a list, and pin your most-used tools to the top. The choice is remembered on that phone.</p></details>
 </section>
 
 <div class="ad" data-ad>Advertisement</div>
@@ -86,5 +194,95 @@
   <div class="fl"><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/one-million-dream.html">Million Dream</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
   <div class="note">© 2026 Calcly HQ. Results are estimates for guidance only and are not financial, medical or legal advice. Always confirm figures with your bank, lender or doctor.</div>
 </div></footer>
+
+<script>
+/* ---------- settings: theme, icon style, layout, favourites ---------- */
+var KEY='calcly_home_settings';
+var DEF={theme:'lightblue',icons:'color',lay:'3',fav:[]};
+var S=load();
+
+function load(){
+  try{ var s=JSON.parse(localStorage.getItem(KEY)||'{}');
+       return {theme:s.theme||DEF.theme,icons:s.icons||DEF.icons,lay:s.lay||DEF.lay,fav:s.fav||[]};
+  }catch(e){ return {theme:DEF.theme,icons:DEF.icons,lay:DEF.lay,fav:[]}; }
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+function apply(){
+  /* theme */
+  document.body.className=document.body.className.replace(/\bth-\w+/g,'').trim();
+  if(S.theme!=='lightblue') document.body.classList.add('th-'+S.theme);
+  /* icon style */
+  document.body.classList.toggle('icons-mono',S.icons==='mono');
+  /* layout */
+  var g=document.getElementById('grid');
+  g.classList.remove('l4','list');
+  if(S.lay==='4') g.classList.add('l4');
+  if(S.lay==='list') g.classList.add('list');
+  /* order: favourites first, then the rest */
+  var tiles=[].slice.call(g.querySelectorAll('.itile'));
+  var favIdx=function(id){ var i=S.fav.indexOf(id); return i<0?999:i; };
+  var rest=[];
+  tiles.forEach(function(t){ t.classList.toggle('pin',S.fav.indexOf(t.getAttribute('data-id'))>=0); rest.push(t); });
+  rest.sort(function(a,b){
+    var fa=favIdx(a.getAttribute('data-id')), fb=favIdx(b.getAttribute('data-id'));
+    if(fa!==fb) return fa-fb;
+    var ia=tiles.indexOf(a), ib=tiles.indexOf(b); return ia-ib;   /* keep original order otherwise */
+  });
+  rest.forEach(function(t){ g.appendChild(t); });
+  /* pressed states in the drawer */
+  setPressed('#swRow button',function(b){ return b.getAttribute('data-theme')===S.theme; });
+  setPressed('#iconRow button',function(b){ return b.getAttribute('data-icons')===S.icons; });
+  setPressed('#layRow button',function(b){ return b.getAttribute('data-lay')===S.lay; });
+  buildFavList();
+}
+function setPressed(sel,test){
+  [].forEach.call(document.querySelectorAll(sel),function(b){ b.setAttribute('aria-pressed', test(b)?'true':'false'); });
+}
+
+/* favourites list inside the drawer */
+var NAMES={loan:'🏦 Loan',bmi:'⚖️ BMI',pct:'％ Percent',unit:'📐 Units',date:'📅 Dates',growth:'📈 Growth',
+  disc:'🏷️ Discount',tax:'🧾 Tax',salary:'💼 Salary',age:'🎂 Age',mil:'💰 Million Dream'};
+function buildFavList(){
+  var box=document.getElementById('favList'); if(!box) return;
+  box.innerHTML='';
+  Object.keys(NAMES).forEach(function(id){
+    var b=document.createElement('button');
+    b.className='favrow'; b.type='button';
+    b.setAttribute('aria-pressed', S.fav.indexOf(id)>=0?'true':'false');
+    b.innerHTML='<span>'+NAMES[id]+'</span><span class="s">★</span>';
+    b.onclick=function(){
+      var i=S.fav.indexOf(id);
+      if(i>=0) S.fav.splice(i,1); else S.fav.push(id);
+      save(); apply();
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- drawer open / close ---------- */
+function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('drawer').setAttribute('aria-hidden','false'); }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('drawer').setAttribute('aria-hidden','true'); }
+document.getElementById('menuBtn').onclick=openDrawer;
+document.getElementById('closeDrawer').onclick=closeDrawer;
+document.getElementById('scrim').onclick=closeDrawer;
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDrawer(); });
+
+/* ---------- pickers ---------- */
+[].forEach.call(document.querySelectorAll('#swRow button'),function(b){
+  b.onclick=function(){ S.theme=b.getAttribute('data-theme'); save(); apply(); };
+});
+[].forEach.call(document.querySelectorAll('#iconRow button'),function(b){
+  b.onclick=function(){ S.icons=b.getAttribute('data-icons'); save(); apply(); };
+});
+[].forEach.call(document.querySelectorAll('#layRow button'),function(b){
+  b.onclick=function(){ S.lay=b.getAttribute('data-lay'); save(); apply(); };
+});
+document.getElementById('resetBtn').onclick=function(){
+  S={theme:DEF.theme,icons:DEF.icons,lay:DEF.lay,fav:[]}; save(); apply();
+};
+
+apply();
+</script>
 </body>
 </html>
