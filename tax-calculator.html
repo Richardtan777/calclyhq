@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VAT / Sales Tax Calculator — Add Tax or Strip Tax From a Price</title>
 <meta name="description" content="Add sales tax or VAT to a net price, or work out the tax hidden inside a tax-inclusive price. Works with any rate, including Malaysia SST and GST.">
-<meta name="theme-color" content="#f7f8fa">
+<meta name="theme-color" content="#e8eff8">
 <link rel="canonical" href="https://calclyhq.com/tax-calculator.html">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
@@ -13,19 +13,19 @@
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
-  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
-  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a></nav>
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Tax Calculator</div>
 </div></div></header>
 <main class="wrap">
-<div class="crumb"><a href="/">Home</a> / Tax</div>
 
 <section class="tool">
-  <h2>Add tax to a net price</h2>
   <p class="sub">You have a price before tax and need the tax-inclusive total.</p>
   <div class="grid">
     <div><label>Net price (before tax)</label><input id="net" type="number" inputmode="decimal" step="0.01" value="100"></div>
     <div><label>Tax rate (%)</label><input id="r1" type="number" inputmode="decimal" step="0.01" value="8"></div>
   </div>
+  <div class="acts"><button class="btn reset" id="resetBtn">Reset</button><button class="btn go" id="calcBtn">Calculate</button></div>
+
   <div class="out">
     <div class="big" id="grossOut">—</div>
     <div class="rows">
@@ -52,8 +52,10 @@
   </div>
 </section>
 
-<div class="ad" data-ad>Advertisement</div>
+<div class="ad tall" data-ad>Advertisement space</div>
 
+<button class="repbtn" id="repBtn">Report — the maths &amp; FAQs</button>
+<div class="report" id="report" hidden>
 <section class="article">
   <h2>Adding tax versus removing tax</h2>
   <p>Adding tax is a multiplication: net × (1 + rate). Removing tax is a division: total ÷ (1 + rate). The second one is where people get it wrong. If a price of 108 includes 8% tax, subtracting 8% of 108 gives 99.36 — but the correct net is 100.00. Subtracting the percentage you were told always overstates the tax, because that percentage was charged on the net amount, not on the total.</p>
@@ -72,8 +74,8 @@
   <details><summary>Does it handle multiple items at different rates?</summary><p>Not in one pass. Run each line separately at its own rate, then add the totals.</p></details>
   <details><summary>Is this tax advice?</summary><p>No. It is arithmetic only. Registration thresholds, exemptions and filing rules are questions for your accountant or the tax authority.</p></details>
 </section>
+</div>
 
-<div class="ad" data-ad>Advertisement</div>
 <section class="rel"><a href="/discount-calculator.html">Discount calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/loan-calculator.html">Loan calculator</a><a href="/compound-interest.html">Compound interest</a></section>
 </main>
 <footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Tax rates and rules vary by country; verify the rate that applies to you.</div></div></footer>
@@ -101,6 +103,33 @@ function calcStrip(){
 ['net','r1'].forEach(function(id){$(id).addEventListener('input',calcAdd);});
 ['gross2','r2'].forEach(function(id){$(id).addEventListener('input',calcStrip);});
 calcAdd();calcStrip();
+document.getElementById('repBtn').onclick=function(){
+  var r=document.getElementById('report');
+  if(r.hasAttribute('hidden')){ r.removeAttribute('hidden'); this.textContent='Hide the report'; }
+  else { r.setAttribute('hidden',''); this.textContent='Report — the maths & FAQs'; }
+};
+
+/* ---------- reset + calculate the page values ---------- */
+(function(){
+  var defs=[];
+  document.querySelectorAll('section.tool input,section.tool select').forEach(function(el){defs.push(el);});
+  var snap=defs.map(function(el){return el.value;});
+  var segOn=document.querySelector('section.tool .seg button.on');
+  function fire(){
+    document.querySelectorAll('section.tool input,section.tool select').forEach(function(el){
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+  }
+  var r=document.getElementById('resetBtn');
+  if(r) r.onclick=function(){
+    if(segOn) segOn.click();
+    defs.forEach(function(el,i){ el.value=snap[i]; });
+    fire();
+  };
+  var c=document.getElementById('calcBtn');
+  if(c) c.onclick=function(){ fire(); };
+})();
 </script>
 </body>
 </html>
