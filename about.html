@@ -3,38 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>About Calcly HQ</title>
-<meta name="description" content="Who builds Calcly HQ, how the calculators are checked, and how to report an error or request a tool.">
-<meta name="theme-color" content="#f7f8fa">
+<title>About Calcly HQ — who builds it, how it is checked</title>
+<meta name="description" content="Who runs Calcly HQ, how each calculator is written and tested, what the site will not do, how errors are corrected, and how AI assistance is used in the guides.">
+<meta name="theme-color" content="#cfe1f6">
 <link rel="canonical" href="https://calclyhq.com/about.html">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
-  <div class="logo"><span class="mark">C</span>Calcly HQ</div>
-  <nav><a href="/">Home</a><a href="/loan-calculator.html">Loan</a><a href="/bmi-calculator.html">BMI</a><a href="/percentage-calculator.html">Percent</a><a href="/unit-converter.html">Units</a><a href="/date-calculator.html">Dates</a><a href="/compound-interest.html">Growth</a><a href="/discount-calculator.html">Discount</a><a href="/tax-calculator.html">Tax</a><a href="/salary-calculator.html">Salary</a><a href="/age-calculator.html">Age</a><a href="/about.html">About</a></nav>
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">About</div>
 </div></div></header>
 <main class="wrap">
-<div class="crumb"><a href="/">Home</a> / About</div>
 
 <section class="article">
-  <h2>About this site</h2>
-  <p>Calcly HQ is a small collection of everyday calculators built for people who need a number once, correctly, without creating an account or reading a wall of ads first. It is run independently and funded by display advertising.</p>
-  <div class="ad" data-ad>Advertisement</div>
-  <h3>How the calculators are built and checked</h3>
-  <p>Every tool is plain JavaScript running in your browser. The formulas are written out on each page so you can verify the arithmetic yourself — the loan page states the annuity formula, the BMI page states weight ÷ height², the unit page lists the exact conversion factors, the date page explains the day-count convention, the discount page shows why two stacked discounts multiply rather than add, the salary page explains why a monthly wage is not four weeks, and the age page explains why age is measured by walking whole months rather than subtracting date fields. Where a real-world figure will differ from the mathematical result — stamp duty, insurance, rounding applied by a bank — the page says so instead of quietly absorbing it.</p>
-  <h3>What the site does not do</h3>
-  <p>It does not store your inputs, does not require an account, does not sell data, and does not present results as financial, medical or legal advice. The numbers are a starting point for a conversation with your bank, lender or doctor — not a substitute for one.</p>
-  <h3>Errors and requests</h3>
-  <p>If a result looks wrong, email <a href="mailto:hello@calclyhq.com">hello@calclyhq.com</a> with the inputs you used and the answer you expected. Corrections are published once confirmed. Requests for a new calculator are read too; the tools here exist because people asked for that specific number.</p>
+  <h2>About Calcly HQ</h2>
+  <p>Calcly HQ is a small set of everyday calculators — loan, BMI, tax, salary, savings, units, dates and age — built for the case where someone needs one number, correctly, once. No account, no sign-up, no page full of interruptions before the answer. The site is run independently and paid for by display advertising.</p>
+  <p>Everything here runs in your browser as plain JavaScript. Nothing you type is sent to a server, so the numbers you enter to work out a salary or a loan stay on your own phone.</p>
+
+  <h3>Who runs this</h3>
+  <p>The site is written and maintained by one person, Tan Chee Keong, working from Johor Bahru, Malaysia. It started as a way to stop opening three different websites to answer one question about a loan or a discount, and it grew into the twelve tools you see on the home page. There is no editorial team, no agency, and no sponsored content: nothing on this site is paid placement, and no brand pays to appear on a calculator page.</p>
+
+  <h3>How a calculator is written and checked</h3>
+  <p>Each tool follows the same three steps, and each page shows the working so the result can be audited rather than trusted:</p>
+  <ol>
+    <li><b>The formula is written out on the page.</b> The loan page states the annuity formula it applies; the BMI page states weight ÷ height²; the unit page lists the exact factors (1 inch = 25.4 mm, exactly); the age page explains that age is counted by walking whole months, not by subtracting date fields.</li>
+    <li><b>Worked cases are run before anything is published.</b> A calculator is not shipped on the strength of one test. The loan page was checked against a RM 500,000 / 4.2% / 30-year case (RM 2,445.09 a month, RM 880,231 paid in total); the tax page was checked with 108 ÷ 1.08 = 100, which is the case that catches the common mistake of subtracting the percentage instead of dividing by it; the age page was checked against a 31 January to 1 March case that breaks naive field subtraction.</li>
+    <li><b>Edge cases are tested too.</b> Empty fields, zero rates, reversed dates, a 29 February birthday in a common year, a number too long for the input box. Where the tool cannot answer, it says so instead of returning a plausible-looking wrong number.</li>
+  </ol>
+  <p>Where real life will differ from the arithmetic — stamp duty, legal fees, insurance, the bank's own rounding, a floating rate that moves — the page says so in plain words instead of quietly absorbing the difference into the answer.</p>
+
+  <h3>What this site does not do</h3>
+  <p>It does not store your inputs, does not ask for an account, does not sell data, and does not present any result as financial, medical, tax or legal advice. A monthly instalment figure is a starting point for a conversation with your bank, not a substitute for the offer letter. A BMI number is a rough screen, not a diagnosis.</p>
+
+  <h3>How the written guides are produced</h3>
+  <p>The calculators use fixed formulas and were written by hand, formula by formula. The longer guides are drafted with the help of AI writing tools once the arithmetic has already been settled by hand, and every figure in them is re-checked with the calculator beside it before publication. Where a guide quotes a rate or a rule that can change — an EPF dividend, a tax rate, a bank's daily-rest convention — it says that it can change rather than presenting it as fixed. If you find a figure you believe is wrong, the correction policy below applies to guides as well as to calculators.</p>
+
+  <h3>Corrections</h3>
+  <p>If a result or an article looks wrong, email <a href="mailto:hello@calclyhq.com">hello@calclyhq.com</a> with the inputs you used and the answer you expected. Every report is read. A confirmed error is fixed on the page and the "last reviewed" date is updated, without quietly deleting the history of what changed. Requests for a new calculator are read as well — several tools here exist because a reader asked for that specific number.</p>
+  <p>Full contact details and response expectations are on the <a href="/contact.html">contact page</a>.</p>
+
   <h3>Advertising</h3>
-  <p>Ads are served by Google AdSense. Advertisers do not see the values you type, because nothing you type is transmitted. How cookies are used is described on the <a href="/privacy.html">privacy page</a>.</p>
-  <p style="font-size:12.5px;color:#8a94a1">Last reviewed: December 2026.</p>
+  <p>Ads are served by Google AdSense. Advertisers never see the values you type, because those values never leave your device. How cookies work on this site is described on the <a href="/privacy.html">privacy page</a>. Ad placement is not used to imply endorsement, and no advertiser has any influence over a calculator's formula or a guide's conclusion.</p>
+
+  <h3>Where to start</h3>
+  <p>The <a href="/guides.html">guides</a> explain the maths behind the tools; the <a href="/one-million-dream.html">One Million Dream planner</a> puts the savings tools into one page; the <a href="/loan-calculator.html">loan calculator</a> is the most used tool on the site.</p>
+  <p style="font-size:12.5px;color:#7f93ab">Last reviewed: 13 December 2026.</p>
 </section>
 
-<section class="rel"><a href="/loan-calculator.html">Loan calculator</a><a href="/bmi-calculator.html">BMI calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/unit-converter.html">Unit converter</a><a href="/date-calculator.html">Date calculator</a><a href="/discount-calculator.html">Discount calculator</a><a href="/tax-calculator.html">Tax calculator</a><a href="/salary-calculator.html">Salary calculator</a><a href="/age-calculator.html">Age calculator</a></section>
+<div class="ad tall" data-ad>Advertisement space</div>
+
+<section class="rel"><a href="/guides.html">Guides</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/one-million-dream.html">Million Dream</a><a href="/loan-calculator.html">Loan calculator</a></section>
 </main>
-<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. hello@calclyhq.com</div></div></footer>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Arithmetic, not advice.</div></div></footer>
 </body>
 </html>
