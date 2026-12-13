@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>mm, inch, gauge and kg: a stainless sheet conversion guide</title>
+<meta name="description" content="Exact inch-to-mm values, gauge to millimetre, sheet and pipe weight formulas, and the conversion mistakes that cost money on a stainless quotation.">
+<meta name="theme-color" content="#e8eff8">
+<link rel="canonical" href="https://calclyhq.com/article-stainless-units.html">
+<link rel="stylesheet" href="/style.css">
+<style>/* keep tables readable on a narrow phone */
+.article table{table-layout:auto}
+@media(max-width:420px){.article table{font-size:12.5px}.article th,.article td{padding:7px 3px}.article p,.article li{font-size:14px}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">mm, inch, gauge, kg</div>
+</div></div></header>
+<main class="wrap">
+
+<section class="article">
+  <h2>Why the same sheet has three thicknesses</h2>
+  <p>Ask three suppliers for a 1.2 mm stainless sheet and you may get a 1.17 mm, a "20 gauge", and something described only as "standard". None of them is lying. The problem is that inch, gauge and millimetre are three different languages for one piece of metal, and the quotation is usually written in whichever language the person typing it prefers.</p>
+
+  <h3>Inch to millimetre, exactly</h3>
+  <p>One inch is <b>25.4 mm</b> by definition — not "about 25". That definition is the only reason the two systems can be converted without rounding arguments.</p>
+  <table>
+    <thead><tr><th>Fraction</th><th>mm</th></tr></thead>
+    <tbody>
+      <tr><td>1/8"</td><td>3.175</td></tr>
+      <tr><td>1/4"</td><td>6.35</td></tr>
+      <tr><td>3/8"</td><td>9.525</td></tr>
+      <tr><td>1/2"</td><td>12.7</td></tr>
+      <tr><td>5/8"</td><td>15.875</td></tr>
+      <tr><td>3/4"</td><td>19.05</td></tr>
+      <tr><td>1"</td><td>25.4</td></tr>
+      <tr><td>1 1/4"</td><td>31.75</td></tr>
+      <tr><td>1 1/2"</td><td>38.1</td></tr>
+      <tr><td>2"</td><td>50.8</td></tr>
+      <tr><td>3"</td><td>76.2</td></tr>
+      <tr><td>4"</td><td>101.6</td></tr>
+    </tbody>
+  </table>
+  <p>The most expensive mistake in this table is 1 1/4". It is 31.75 mm, not 32 mm and not 30 mm. A tube cut "about 32" either will not enter the fitting or will rattle in it.</p>
+
+  <h3>Gauge is not a thickness, it is a number on a scale</h3>
+  <p>Gauge numbers run backwards — the larger the number, the thinner the metal — and there is more than one scale in the world. The values below are the SWG scale commonly used in Malaysia and the UK:</p>
+  <table>
+    <thead><tr><th>SWG</th><th>mm</th><th>SWG</th><th>mm</th></tr></thead>
+    <tbody>
+      <tr><td>26</td><td>0.457</td><td>16</td><td>1.626</td></tr>
+      <tr><td>24</td><td>0.559</td><td>14</td><td>2.032</td></tr>
+      <tr><td>22</td><td>0.711</td><td>12</td><td>2.642</td></tr>
+      <tr><td>20</td><td>0.914</td><td>10</td><td>3.251</td></tr>
+      <tr><td>18</td><td>1.219</td><td>8</td><td>4.064</td></tr>
+    </tbody>
+  </table>
+  <p>Because US standard gauge and SWG disagree by a few hundredths of a millimetre, any quotation written only as "18 gauge" is ambiguous. Ask for the millimetres, or accept the difference in writing.</p>
+
+  <h3>Weight from thickness: the one formula worth memorising</h3>
+  <p><b>kg = thickness (mm) × width (m) × length (m) × density</b></p>
+  <p>Densities worth keeping: 304 ≈ 7.93, 316 ≈ 7.98, 430 ≈ 7.75, mild steel ≈ 7.85 (grams per cubic centimetre, which is the same number as kilograms per square metre per millimetre).</p>
+  <p>A 1.2 mm 304 sheet at the common 1.219 m × 2.438 m size:</p>
+  <p>1.2 × 1.219 × 2.438 × 7.93 ≈ <b>28.3 kg</b>, or <b>9.52 kg per square metre</b>.</p>
+  <p>Priced by weight, that is the number that decides whether a job made money. Priced by sheet, the same sheet is one unit no matter how thick the mill actually rolled it.</p>
+
+  <h3>Pipe and tube</h3>
+  <p>For round tube the weight per metre is:</p>
+  <p><b>kg/m = 0.02466 × t × (OD − t)</b> for carbon steel, and for 304 stainless multiply by 7.93 ÷ 7.85, giving about <b>0.02491 × t × (OD − t)</b>.</p>
+  <p>Example: 1.5 mm wall, 38.1 mm OD, 304 — 0.02491 × 1.5 × (38.1 − 1.5) ≈ <b>1.37 kg/m</b>. A 6 m length is about 8.2 kg. Square and rectangular hollow sections need the corner radii handled separately, which is why suppliers quote a table rather than a formula.</p>
+
+  <h3>Nominal thickness versus what arrives</h3>
+  <p>Sheet is rolled to a tolerance band, so a "1.2 mm" sheet may arrive at 1.17 mm. On a single sheet that is almost nothing; on a container priced by weight it is real money, and on a job where a folded edge must clear a gap it is a fit problem. Always price the tolerance, not the nominal number, when the quantity is large.</p>
+  <p>Use the <a href="/unit-converter.html">unit converter</a> for the length and weight side of this, and the <a href="/discount-calculator.html">discount calculator</a> when a supplier's "special price" needs checking against the list price.</p>
+</section>
+
+<div class="ad tall" data-ad>Advertisement space</div>
+
+<section class="rel"><a href="/unit-converter.html">Unit converter</a><a href="/discount-calculator.html">Discount calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/tax-calculator.html">Tax calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Arithmetic, not advice.</div></div></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adding and stripping tax on a quotation (and the divide-not-subtract mistake)</title>
+<meta name="description" content="Forward and reverse tax maths, why you divide instead of subtracting, stacked discounts, and the difference between markup and margin on a quotation.">
+<meta name="theme-color" content="#e8eff8">
+<link rel="canonical" href="https://calclyhq.com/article-invoice-tax.html">
+<link rel="stylesheet" href="/style.css">
+<style>/* keep tables readable on a narrow phone */
+.article table{table-layout:auto}
+@media(max-width:420px){.article table{font-size:12.5px}.article th,.article td{padding:7px 3px}.article p,.article li{font-size:14px}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Tax on a quotation</div>
+</div></div></header>
+<main class="wrap">
+
+<section class="article">
+  <h2>Two directions, one coefficient of pain</h2>
+  <p>Adding tax is easy and everyone gets it right. Stripping tax out of a total is where quotations go wrong, and the error is always the same: subtracting the percentage instead of dividing by it.</p>
+
+  <h3>Adding it</h3>
+  <p>Net RM 100 with 8% tax: <b>100 × 1.08 = RM 108.00</b>. Tax RM 8.00. No ambiguity.</p>
+
+  <h3>Taking it out — divide, never subtract</h3>
+  <p>A receipt shows RM 108 including 8%. The net is <b>108 ÷ 1.08 = RM 100.00</b>, and the tax is RM 8.00.</p>
+  <p>The common shortcut, 108 − 8% = 108 × 0.92 = <b>RM 99.36</b>, is wrong by RM 0.64. The 8% was charged on the net, not on the total, so it must be removed by division, not by deducting 8% of the bigger number. On a RM 108,000 invoice the same mistake is RM 640 — enough to turn a thin margin into a loss.</p>
+  <p>The general form: <b>net = total ÷ (1 + rate)</b>, and the tax contained is <b>total − net</b>.</p>
+
+  <h3>Different rates, same rule</h3>
+  <p>Sales tax on goods and service tax on services are set at different rates and have changed more than once. The page therefore takes the rate you type rather than hard-coding one. Whatever the rate is — 6%, 8%, 10% — the reverse direction is always division by (1 + rate). If someone quotes you a rule that depends on which rate it is, that rule is arithmetic with a mistake in it.</p>
+
+  <h3>Stacked discounts multiply, they do not add</h3>
+  <p>"10% off, then another 5% off" is not 15%. It is <b>0.90 × 0.95 = 0.855</b>, which is 14.5% off. The second discount applies to the already-reduced price, so its 5% is 5% of a smaller number. Two 10% discounts give 19%, not 20%. The gap grows with the size of the discounts, which is why "50% + 50%" is 75% off and not free.</p>
+
+  <h3>Markup and margin are not the same 30%</h3>
+  <p>Cost RM 100. A <b>30% markup</b> sells at RM 130 and earns RM 30. A <b>30% margin</b> means the profit is 30% of the selling price, so the price is 100 ÷ 0.70 = <b>RM 142.86</b>. Same words, RM 12.86 apart on a single unit. Quotations should say which one is meant, because a customer and a salesman can read the same sentence and agree to different numbers.</p>
+  <table>
+    <thead><tr><th>Wording</th><th>Formula</th><th>Price on RM 100 cost</th><th>Profit</th></tr></thead>
+    <tbody>
+      <tr><td>Markup 30%</td><td>cost × 1.30</td><td>RM 130.00</td><td>RM 30.00</td></tr>
+      <tr><td>Margin 30%</td><td>cost ÷ 0.70</td><td>RM 142.86</td><td>RM 42.86</td></tr>
+      <tr><td>Margin 50%</td><td>cost ÷ 0.50</td><td>RM 200.00</td><td>RM 100.00</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Rounding, and where it belongs</h3>
+  <p>Round the final total, not each line. Six lines each rounded down by half a sen quietly remove three sen from an invoice, and once a customer finds a total that does not equal the sum of its parts, every other number on the page is doubted. Compute in full precision, present to two decimals, and make the total the sum of the presented lines.</p>
+
+  <h3>A thirty-second checklist</h3>
+  <ol>
+    <li>Is the rate the current one, or copied from last year's template?</li>
+    <li>Stripping tax: did you divide, or did you subtract?</li>
+    <li>Two discounts: did you multiply the factors?</li>
+    <li>Markup or margin — which did the customer hear?</li>
+    <li>Does the total equal the sum of the lines?</li>
+  </ol>
+  <p>Run the numbers in the <a href="/tax-calculator.html">tax calculator</a> and the <a href="/discount-calculator.html">discount calculator</a>; both show the working, not just the answer.</p>
+</section>
+
+<div class="ad tall" data-ad>Advertisement space</div>
+
+<section class="rel"><a href="/tax-calculator.html">Tax calculator</a><a href="/discount-calculator.html">Discount calculator</a><a href="/percentage-calculator.html">Percentage calculator</a><a href="/salary-calculator.html">Salary calculator</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Arithmetic, not advice.</div></div></footer>
+</body>
+</html>
