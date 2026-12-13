@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Percentage change, done right: increase, decrease and reverse</title>
+<meta name="description" content="Why a 25% rise is not undone by a 25% cut, how to find the original price after a discount or a tax, and the one formula that covers percent increase, decrease and reverse percentage.">
+<meta name="theme-color" content="#cfe1f6">
+<link rel="canonical" href="https://calclyhq.com/article-percentage-change.html">
+<link rel="stylesheet" href="/style.css">
+<style>/* keep tables readable on a narrow phone */
+.article table{table-layout:auto}
+@media(max-width:420px){.article table{font-size:12.5px}.article th,.article td{padding:7px 3px}.article p,.article li{font-size:14px}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Percentage change</div>
+</div></div></header>
+<main class="wrap">
+
+<section class="article">
+  <h2>One formula, three questions</h2>
+  <p>Almost every percentage question that goes wrong in real life is one of three shapes: how much did it change, what was it before, and what does a percent of it come to. They share the same arithmetic, and they go wrong in the same way — by treating a percentage of the <em>new</em> number as if it were a percentage of the <em>old</em> one.</p>
+
+  <h3>1 · How much did it change</h3>
+  <p>The change, as a percentage of where you started:</p>
+  <p><b>change % = (new − old) ÷ old × 100</b></p>
+  <p>The divisor is the <em>old</em> number. This is the single most common error: dividing by the new number gives a smaller percentage and, when something has risen, an answer that looks almost right.</p>
+  <table>
+    <thead><tr><th>Old</th><th>New</th><th>Change</th><th>Change %</th></tr></thead>
+    <tbody>
+      <tr><td>RM 80</td><td>RM 100</td><td>+RM 20</td><td>+25.0%</td></tr>
+      <tr><td>RM 250</td><td>RM 300</td><td>+RM 50</td><td>+20.0%</td></tr>
+      <tr><td>RM 100</td><td>RM 80</td><td>−RM 20</td><td>−20.0%</td></tr>
+      <tr><td>RM 500</td><td>RM 400</td><td>−RM 100</td><td>−20.0%</td></tr>
+      <tr><td>RM 1,000</td><td>RM 1,050</td><td>+RM 50</td><td>+5.0%</td></tr>
+    </tbody>
+  </table>
+  <p>Look at the first two rows and the two after them. Going from 80 to 100 is a rise of 25%; coming back from 100 to 80 is a fall of only 20%. Same RM 20, different percentages, because the base moved. A price that rises 25% and then falls 25% does not return to where it started — it lands at 93.75, which is 6.25% below.</p>
+
+  <h3>2 · What was it before (reverse percentage)</h3>
+  <p>A supplier quotes RM 115 after a 15% increase. The original was not RM 115 − 15% = RM 97.75; it was RM 100, because 100 × 1.15 = 115. Reverse a percentage by <b>dividing</b>:</p>
+  <p><b>old = new ÷ (1 + change)</b>, or for a discount <b>old = new ÷ (1 − discount)</b></p>
+  <p>The subtraction method is wrong by RM 2.25 on a RM 115 quote — and it is wrong by a bigger absolute amount every time the number gets bigger, which is why it hurts on quotations and invoices rather than on small change. The same rule covers tax: a price of RM 108 that includes 8% tax is 108 ÷ 1.08 = RM 100, not 108 − 8% = RM 99.36.</p>
+
+  <h3>3 · Add a percentage, then take it back</h3>
+  <p>Percentages multiply, they do not add. Add 10% and then remove 10%:</p>
+  <p>100 × 1.10 = 110 → 110 × 0.90 = <b>99</b></p>
+  <p>One unit is gone, and no amount of re-rounding brings it back. The same reason is why two discounts of 10% are not 20% off: 0.90 × 0.90 = 0.81, which is 19% off, and why a 30% markup followed by a 30% discount ends lower than the starting price (1.30 × 0.70 = 0.91).</p>
+  <p>This is exactly the trap behind the "GST then SST" arithmetic people try on a quotation: applying two percentage moves in sequence is a multiplication chain, and the order does not matter while the result does.</p>
+
+  <h3>4 · The same trap in a salary</h3>
+  <p>A 8% raise on RM 3,000 gives RM 3,240. If the company later cuts pay by 8%, the new figure is 3,240 × 0.92 = RM 2,980.80 — RM 19.20 below where it started, not back at RM 3,000. Percentages are quoted against whatever base is current, and that base has already changed.</p>
+
+  <h3>5 · When percentages compound over years</h3>
+  <p>A 8% return for five years is not 40%. Each year's gain is calculated on a larger balance:</p>
+  <table>
+    <thead><tr><th>Year</th><th>Balance (start RM 100)</th><th>Gain that year</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>RM 108.00</td><td>RM 8.00</td></tr>
+      <tr><td>2</td><td>RM 116.64</td><td>RM 8.64</td></tr>
+      <tr><td>3</td><td>RM 125.97</td><td>RM 9.33</td></tr>
+      <tr><td>4</td><td>RM 136.05</td><td>RM 10.08</td></tr>
+      <tr><td>5</td><td>RM 146.93</td><td>RM 10.88</td></tr>
+    </tbody>
+  </table>
+  <p>Five years of 8% compounds to <b>46.93%</b>, and the gain in year five (RM 10.88) is larger than the gain in year one (RM 8.00) on the same money. Simple multiplication — 8 × 5 = 40 — understates the result, and the gap widens every year after that. The <a href="/compound-interest.html">compound interest calculator</a> runs this out to whatever horizon you want, with monthly deposits added in.</p>
+
+  <h3>A short checklist</h3>
+  <ol>
+    <li>Decide which number is the base <em>before</em> touching the calculator — old or new, before tax or after.</li>
+    <li>Change: divide by the old number. Reverse a change: divide by (1 ± the rate).</li>
+    <li>Two percentage moves in a row always multiply, never add.</li>
+    <li>Percentages over many years compound; never multiply the rate by the number of years.</li>
+    <li>Round only at the end. Rounding at each step in a chain of percentages is how a quotation ends up a few ringgit out.</li>
+  </ol>
+  <p>The <a href="/percentage-calculator.html">percentage calculator</a> covers all three shapes above, and the <a href="/discount-calculator.html">discount calculator</a> handles stacked discounts and reverse pricing in one screen.</p>
+</section>
+
+<div class="ad tall" data-ad>Advertisement space</div>
+
+<section class="rel"><a href="/percentage-calculator.html">Percentage calculator</a><a href="/discount-calculator.html">Discount calculator</a><a href="/tax-calculator.html">Tax calculator</a><a href="/compound-interest.html">Compound interest</a><a href="/guides.html">All guides</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Arithmetic, not advice.</div></div></footer>
+</body>
+</html>
