@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://calclyhq.com/one-million-dream.html">
 <link rel="stylesheet" href="/style.css">
 <style>
+/* labels of different lengths sit on one line, so the fields below stay level */
+.tool .grid>div label{display:flex;align-items:flex-end;min-height:2.4em}
+.pot .cols label{display:flex;align-items:flex-end;min-height:26px}
+
 /* target shortcuts: two compact rows, 3 + 2, so they stop eating the screen */
 .seg#chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:12px}
 .seg#chips button{grid-column:span 2;min-height:38px;padding:0 4px;font-size:12.5px;font-weight:700;border-radius:10px}
@@ -27,7 +31,7 @@
 .pot .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;align-items:end}
 .pot .cols .cbal{grid-column:1/-1}
 .pot .cols div{min-width:0}
-.pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin:0 0 5px;line-height:1.2;min-height:13px}
+.pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin:0 0 5px;line-height:1.2}
 .pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:0 10px;
  height:46px;font-family:inherit;font-size:19px;text-align:right;color:#12233a}
 .pot .cols input::-webkit-outer-spin-button,.pot .cols input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -51,6 +55,7 @@
 @media(max-width:400px){
  .pot .cols input{font-size:18px;padding:0 8px}
  .seg#chips button{font-size:12px;min-height:36px}
+ .tool .grid>div label{min-height:2.5em}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
@@ -81,8 +86,8 @@
 
   <div class="grid">
     <div><label>Cash savings now (RM)</label><input id="cash" type="number" inputmode="decimal" step="100" value="0"></div>
-    <div><label>Growth on cash (% / yr)</label><input id="cashRate" type="number" inputmode="decimal" step="0.1" value="2"></div>
-    <div><label>Cash added (RM/mo)</label><input id="cashMon" type="number" inputmode="decimal" step="50" value="0"></div>
+    <div><label>Growth on cash (% / year)</label><input id="cashRate" type="number" inputmode="decimal" step="0.1" value="2"></div>
+    <div><label>Cash added every month (RM)</label><input id="cashMon" type="number" inputmode="decimal" step="50" value="0"></div>
   </div>
 
   <p class="note2">EPF, ASB, fixed deposit, unit trust — add one row each. Put the balance, the yearly rate, and the amount credited every month.</p>
@@ -152,7 +157,7 @@ function addPot(name,amount,rate,mon){
     '<button class="pdel" type="button" aria-label="Remove">✕</button></div>'+
     '<div class="cols">'+
       '<div class="cbal"><label>Balance (RM)</label><input class="pamt" type="number" inputmode="decimal" step="100" placeholder="0" value="'+(amount||'')+'"></div>'+
-      '<div><label>% / yr</label><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'"></div>'+
+      '<div><label>% / year</label><input class="prate" type="number" inputmode="decimal" step="0.1" value="'+(rate===undefined?5:rate)+'"></div>'+
       '<div><label>+ / month (RM)</label><input class="pmon" type="number" inputmode="decimal" step="50" placeholder="0" value="'+(mon||'')+'"></div>'+
     '</div>'+
     '<div class="pgrow"></div>';
