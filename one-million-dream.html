@@ -5,25 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Million Dream Calculator — How Much to Save Each Month to Hit 1M</title>
 <meta name="description" content="Pick your target, the years, your cash savings, your EPF balance and monthly EPF contribution. See what you will own, what is still missing, and the extra to save each month.">
-<meta name="theme-color" content="#e8eff8">
+<meta name="theme-color" content="#cfe1f6">
 <link rel="canonical" href="https://calclyhq.com/one-million-dream.html">
 <link rel="stylesheet" href="/style.css">
 <style>
+/* target shortcuts: two compact rows, 3 + 2, so they stop eating the screen */
+.seg#chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.seg#chips button{grid-column:span 2;min-height:38px;padding:0 4px;font-size:12.5px;font-weight:700;border-radius:10px}
+.seg#chips button:nth-child(4){grid-column:2/span 2}
+.seg#chips button:nth-child(5){grid-column:4/span 2}
+
 /* one pot = one savings account: balance, rate, and the monthly top-up */
 .pots{display:grid;gap:10px;margin-top:8px}
 .pot{background:#fbfdff;border:1.5px solid #c2d5ea;border-radius:14px;padding:10px 11px}
-.pot .top{display:flex;gap:8px;align-items:center}
+.pot .top{display:flex;gap:8px;align-items:stretch}
 .pot .pname{flex:1 1 auto;min-width:0;background:#fff;border:1.5px solid #b6cbe4;border-radius:10px;
- padding:10px 12px;font-family:inherit;font-size:15px;font-weight:700;color:#12233a}
-.pot .pdel{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1.5px solid #f0c7c7;background:#fff;
+ padding:0 12px;height:46px;line-height:44px;font-family:inherit;font-size:15px;font-weight:700;color:#12233a}
+.pot .pdel{flex:0 0 auto;width:46px;height:46px;border-radius:11px;border:1.5px solid #f0c7c7;background:#fff;
  color:#b8483f;font-size:15px;cursor:pointer;padding:0}
 /* balance gets a full row so big numbers (e.g. 1,000,000) always fit */
-.pot .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pot .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;align-items:end}
 .pot .cols .cbal{grid-column:1/-1}
 .pot .cols div{min-width:0}
-.pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin-bottom:4px}
-.pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:11px 10px;
- font-family:inherit;font-size:19px;text-align:right;color:#12233a}
+.pot .cols label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6f8199;margin:0 0 5px;line-height:1.2;min-height:13px}
+.pot .cols input{width:100%;background:#fff;border:1.5px solid #b6cbe4;border-radius:9px;padding:0 10px;
+ height:46px;font-family:inherit;font-size:19px;text-align:right;color:#12233a}
 .pot .cols input::-webkit-outer-spin-button,.pot .cols input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pot .cols input{-moz-appearance:textfield}
 .pot .pgrow{margin-top:9px;padding-top:8px;border-top:1px dashed #c8d9ec;
@@ -43,7 +49,8 @@
 .out .big{font-size:clamp(21px,6.2vw,27px);line-height:1.18}
 #gapOut{white-space:normal;word-break:break-word}
 @media(max-width:400px){
- .pot .cols input{font-size:18px;padding:10px 8px}
+ .pot .cols input{font-size:18px;padding:0 8px}
+ .seg#chips button{font-size:12px;min-height:36px}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
@@ -75,7 +82,7 @@
   <div class="grid">
     <div><label>Cash savings now (RM)</label><input id="cash" type="number" inputmode="decimal" step="100" value="0"></div>
     <div><label>Growth on cash (% / yr)</label><input id="cashRate" type="number" inputmode="decimal" step="0.1" value="2"></div>
-    <div><label>Cash you add (RM / month)</label><input id="cashMon" type="number" inputmode="decimal" step="50" value="0"></div>
+    <div><label>Cash added (RM/mo)</label><input id="cashMon" type="number" inputmode="decimal" step="50" value="0"></div>
   </div>
 
   <p class="note2">EPF, ASB, fixed deposit, unit trust — add one row each. Put the balance, the yearly rate, and the amount credited every month.</p>
