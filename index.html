@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calcly HQ — 11 Free Calculators in One App (Loan, BMI, Tax, Million Dream…)</title>
 <meta name="description" content="Twelve free calculators plus plain-English maths guides: loan, BMI, percentage, units, dates, growth, discount, tax, salary, age and the One Million Dream planner. Nothing leaves your device.">
-<meta name="theme-color" content="#e8eff8">
+<meta name="theme-color" content="#cfe1f6">
 <link rel="canonical" href="https://calclyhq.com/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -66,6 +66,15 @@ body.th-graphite{--bg:#f0f2f6;--acc:#3b4a5e;--acc-deep:#22303f;--acc-soft:#eceff
 .igrid.list .itile .new{position:static;margin-left:6px}
 /* mono icons: every tile takes the chosen colour */
 body.icons-mono .iic{background:linear-gradient(155deg,var(--mk1),var(--mk2))!important}
+
+/* share button: one tap, native sheet on the phone, copy-link fallback */
+.sharerow{margin:14px 0 0}
+.shareBtn{width:100%;min-height:52px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;
+ font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#4aa2f0,#1c6ad2);
+ box-shadow:0 10px 22px -12px rgba(31,111,224,.75),0 1px 0 rgba(255,255,255,.3) inset}
+.shareBtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#12233a;color:#fff;
+ font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:999px;z-index:70;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
 
 /* ---- ☰ button on the home page ---- */
 button.menu{font-family:inherit;cursor:pointer;padding:0}
@@ -176,6 +185,8 @@ button.menu{font-family:inherit;cursor:pointer;padding:0}
   <a class="itile" data-id="salary" href="/salary-calculator.html"><span class="iic i-salary">💼</span><span class="lbl">Salary</span><span class="star">★</span></a>
   <a class="itile" data-id="age" href="/age-calculator.html"><span class="iic i-age">🎂</span><span class="lbl">Age</span><span class="star">★</span></a>
 </section>
+
+<div class="sharerow"><button class="shareBtn" id="shareBtn" type="button">Share this app with a friend</button></div>
 
 <div class="ad" data-ad>Advertisement</div>
 
@@ -303,6 +314,32 @@ document.getElementById('resetBtn').onclick=function(){
 };
 
 apply();
+</script>
+<script>
+/* share: phone share sheet first, copy-the-link as the fallback */
+(function(){
+  var url='https://calclyhq.com/?src=share';
+  var ttl='Calcly HQ — 12 free calculators';
+  var txt='Loan, BMI, tax, savings, units, dates — free, no sign-up.';
+  function toast(m){
+    var t=document.createElement('div'); t.className='toast'; t.textContent=m;
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); },2200);
+  }
+  var b=document.getElementById('shareBtn');
+  if(!b) return;
+  b.onclick=function(){
+    if(navigator.share){
+      navigator.share({title:ttl,text:txt,url:url}).catch(function(){});
+      return;
+    }
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(function(){ toast('Link copied — paste it to a friend'); })
+      .catch(function(){ window.prompt('Copy this link:',url); });
+      return;
+    }
+    window.prompt('Copy this link:',url);
+  };
+})();
 </script>
 <script>
 /* PWA: installable on the phone home screen, works offline */
