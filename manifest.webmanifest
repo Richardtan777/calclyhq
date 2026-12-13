@@ -1,0 +1,17 @@
+{
+  "name": "Calcly HQ — Free Calculators",
+  "short_name": "Calcly",
+  "description": "Eleven free calculators and the One Million Dream savings planner. Works offline.",
+  "start_url": "/?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8eff8",
+  "theme_color": "#e8eff8",
+  "lang": "en",
+  "categories": ["utilities", "finance", "productivity"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

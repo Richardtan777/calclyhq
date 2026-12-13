@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calcly HQ — 11 Free Calculators in One App (Loan, BMI, Tax, Million Dream…)</title>
 <meta name="description" content="Eleven free calculators: loan, BMI, percentage, units, dates, growth, discount, tax, salary, age and the One Million Dream planner. Nothing leaves your device.">
-<meta name="theme-color" content="#f4f8ff">
+<meta name="theme-color" content="#e8eff8">
 <link rel="canonical" href="https://calclyhq.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Calcly">
 <link rel="stylesheet" href="/style.css">
 <style>
 /* ---- home-only: app icon grid + settings drawer ---- */
@@ -285,6 +291,14 @@ document.getElementById('resetBtn').onclick=function(){
 };
 
 apply();
+</script>
+<script>
+/* PWA: installable on the phone home screen, works offline */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

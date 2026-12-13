@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Calcly HQ">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86f0"/><stop offset="1" stop-color="#6b4ce6"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect x="112" y="84" width="288" height="344" rx="58" fill="#ffffff"/>
+<rect x="150" y="124" width="212" height="70" rx="22" fill="#2f86f0"/>
+<rect x="150" y="226" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="230" y="226" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="310" y="226" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="150" y="300" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="230" y="300" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="310" y="300" width="52" height="46" rx="14" fill="#6b4ce6"/>
+<rect x="150" y="374" width="212" height="46" rx="14" fill="#00a878"/>
+</svg>
