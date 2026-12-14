@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rule of 72 and compounding frequency: how long money takes to double</title>
+<meta name="description" content="The rule of 72 checked against exact doubling times, whether monthly or daily compounding matters, and which of rate, time or contribution actually moves the final balance.">
+<meta name="theme-color" content="#cfe1f6">
+<link rel="canonical" href="https://calclyhq.com/article-compound-rule72.html">
+<link rel="stylesheet" href="/style.css">
+<style>/* keep tables readable on a narrow phone */
+.article table{table-layout:auto}
+@media(max-width:420px){.article table{font-size:12.5px}.article th,.article td{padding:7px 3px}.article p,.article li{font-size:14px}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="hd">
+  <a class="menu" href="/" aria-label="All calculators">&#9776;</a>
+  <div class="ptitle">Rule of 72</div>
+</div></div></header>
+<main class="wrap">
+
+<section class="article">
+  <h2>How long does money take to double</h2>
+  <p>Two questions come up every time someone looks at a savings rate: how many years until the balance doubles, and does it matter whether interest is credited monthly or yearly. The first has a shortcut that is good to within a few months, the second matters far less than people think — and knowing which one matters is the difference between planning and guessing.</p>
+
+  <h3>1 · The rule of 72</h3>
+  <p>Divide 72 by the yearly rate, and you get roughly the number of years to double:</p>
+  <p><b>years to double ≈ 72 ÷ rate %</b></p>
+  <p>It works because doubling needs a factor of 2, and for small rates the growth factor is close to 1 + rate × years. The exact answer comes from logarithms, and 72 is a deliberate round number: 100 × ln 2 = 69.31, but 72 divides neatly by 2, 3, 4, 6, 8, 9, 12 and 18, which are the rates people actually quote.</p>
+  <table>
+    <thead><tr><th>Rate</th><th>72 ÷ rate</th><th>Exact years</th><th>Shortcut error</th></tr></thead>
+    <tbody>
+      <tr><td>3%</td><td>24.0</td><td>23.45</td><td>+7 months</td></tr>
+      <tr><td>4%</td><td>18.0</td><td>17.67</td><td>+4 months</td></tr>
+      <tr><td>5%</td><td>14.4</td><td>14.21</td><td>+2 months</td></tr>
+      <tr><td>6%</td><td>12.0</td><td>11.90</td><td>+1 month</td></tr>
+      <tr><td>8%</td><td>9.0</td><td>9.01</td><td>−0 months</td></tr>
+      <tr><td>9%</td><td>8.0</td><td>8.04</td><td>−0 months</td></tr>
+      <tr><td>10%</td><td>7.2</td><td>7.27</td><td>−1 month</td></tr>
+      <tr><td>12%</td><td>6.0</td><td>6.12</td><td>−1 month</td></tr>
+      <tr><td>18%</td><td>4.0</td><td>4.19</td><td>−2 months</td></tr>
+    </tbody>
+  </table>
+  <p>Read the last column as a sign, not a precision claim: at very low rates 72 is a little generous, at high rates a little stingy, and between 6% and 9% it is almost exact. At 3% the shortcut says 24 years; the real figure is 23 years and 5 months. That is the honest limit of a mental shortcut, and it is still far better than assuming the balance never doubles.</p>
+  <p>The same trick has siblings: 114 ÷ rate for tripling, 144 ÷ rate for quadrupling. At 6%, tripling takes 114 ÷ 6 = 19 years against an exact 18.85 — the error grows with each multiple because the approximation is only tuned to the number 2.</p>
+
+  <h3>2 · Does monthly vs yearly compounding matter</h3>
+  <p>RM 10,000 at 6% for ten years, credited at different intervals:</p>
+  <table>
+    <thead><tr><th>Credited</th><th>Balance after 10 years</th><th>vs yearly</th></tr></thead>
+    <tbody>
+      <tr><td>Once a year</td><td>RM 17,908.48</td><td>—</td></tr>
+      <tr><td>Every month</td><td>RM 18,193.97</td><td>+RM 285.49</td></tr>
+      <tr><td>Every day</td><td>RM 18,220.26</td><td>+RM 311.78</td></tr>
+      <tr><td>Continuously</td><td>RM 18,221.20</td><td>+RM 312.72</td></tr>
+    </tbody>
+  </table>
+  <p>Going from yearly to monthly adds RM 285 over ten years — under 2% of the final balance. Going from monthly to daily adds RM 26 more, and from daily to continuous adds less than RM 1. That is the ceiling: no compounding schedule can beat continuous compounding, and continuous compounding is only 1.7% ahead of yearly on this number.</p>
+  <p>What does change the stated rate is the effective annual rate. A "6% per year, credited monthly" account actually pays (1 + 0.06/12)<sup>12</sup> − 1 = <b>6.1678%</b> over a year. When two banks quote 6.00% and 6.10%, the one crediting monthly may still win — compare the effective rate, not the headline.</p>
+
+  <h3>3 · What actually moves the balance</h3>
+  <p>Same saver, same 20 years, RM 1,000 added every month:</p>
+  <table>
+    <thead><tr><th>Yearly rate</th><th>Balance after 20 years</th><th>Total put in</th><th>Growth earned</th></tr></thead>
+    <tbody>
+      <tr><td>3%</td><td>RM 328,302</td><td>RM 240,000</td><td>RM 88,302</td></tr>
+      <tr><td>4%</td><td>RM 366,775</td><td>RM 240,000</td><td>RM 126,775</td></tr>
+      <tr><td>5%</td><td>RM 411,034</td><td>RM 240,000</td><td>RM 171,034</td></tr>
+      <tr><td>6%</td><td>RM 462,041</td><td>RM 240,000</td><td>RM 222,041</td></tr>
+      <tr><td>8%</td><td>RM 589,020</td><td>RM 240,000</td><td>RM 349,020</td></tr>
+    </tbody>
+  </table>
+  <p>Three percentage points — 3% to 6% — nearly double the growth earned, from RM 88,302 to RM 222,041, on the identical RM 240,000 of contributions. Meanwhile the difference between monthly and yearly crediting at the same rate was RM 285 on RM 10,000. The rate and the number of years dominate; the crediting schedule is a rounding detail.</p>
+  <p>That is also why a RM 1,000 monthly contribution at 6% lands near RM 462,000 after twenty years rather than the RM 240,000 actually deposited: the contributions made in year one have had nineteen years to grow, while the ones made in the last year have had almost none. Time is weighted towards the start, which is the one part of the plan you can still change today.</p>
+
+  <h3>4 · Two checks before you trust a projection</h3>
+  <p>First, is the rate net of fees and tax? A fund returning 6% with a 1.5% annual charge grows like 4.5%, and the twenty-year difference between those two is larger than the difference between any two crediting schedules. Second, is the rate fixed or variable? The rule of 72 assumes one rate for the whole period; a savings rate that resets with the base rate means the honest answer is a range, not a single year count.</p>
+  <p>Both checks are arithmetic, not opinion. Run the number in the calculators below with the rate you would actually be quoted after charges, and treat any projection that ignores fees as marketing rather than planning.</p>
+
+  <div class="rel" style="margin-top:22px"><a href="/compound-interest.html">Compound interest calculator</a><a href="/one-million-dream.html">One Million Dream</a><a href="/article-epf-asb.html">EPF and ASB guide</a></div>
+</section>
+
+<div class="ad tall" data-ad>Advertisement space</div>
+
+<section class="rel"><a href="/">All calculators</a><a href="/guides.html">All guides</a><a href="/compound-interest.html">Growth calculator</a><a href="/loan-calculator.html">Loan calculator</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></section>
+</main>
+<footer><div class="wrap"><div class="fl"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div><div class="note">© 2026 Calcly HQ. Arithmetic, not advice.</div></div></footer>
+</body>
+</html>
