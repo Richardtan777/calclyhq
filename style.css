@@ -35,9 +35,7 @@ a:hover{text-decoration:underline}
 /* ---------- top bar: ☰ on the left, name on the right ---------- */
 header{
   position:sticky;top:0;z-index:10;
-  background:rgba(247,251,255,.96);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);
-  backdrop-filter:blur(20px) saturate(150%);
+  background:#f6faff;
   border-bottom:1px solid #c3d8ee;
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px -18px rgba(16,52,110,.35);
 }
