@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Discount Calculator — Percent Off, Sale Price and Stacked Discounts</title>
 <meta name="description" content="Work out the sale price and the money saved from a percent-off discount, combine two discounts correctly, and reverse a sale price back to the original.">
-<meta name="theme-color" content="#e8eff8">
+<meta name="theme-color" content="#cfe1f6">
 <link rel="canonical" href="https://calclyhq.com/discount-calculator.html">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7459061379138211" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I leave the extra discount and tax blank?","acceptedAnswer":{"@type":"Answer","text":"Yes. Blank fields count as zero, so a single discount gives a straightforward percent-off result."}},{"@type":"Question","name":"Does the order of the two discounts matter?","acceptedAnswer":{"@type":"Answer","text":"No — multiplication is commutative, so 20% then 10% gives exactly the same final price as 10% then 20%."}},{"@type":"Question","name":"Why does my receipt differ by a few cents?","acceptedAnswer":{"@type":"Answer","text":"Rounding. Tills often round each line to the nearest five cents, while this tool keeps full precision until the final display."}},{"@type":"Question","name":"Is this the same as a percentage decrease?","acceptedAnswer":{"@type":"Answer","text":"Yes, a discount is a percentage decrease. The percentage calculator handles the general case when you want to compare two unrelated values."}}]}</script>
+<style>
+/* share row under the result box */
+.sharerow{margin:14px 0 6px}
+.shareBtn{width:100%;min-height:52px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#4aa2f0,#1c6ad2);box-shadow:0 10px 22px -12px rgba(31,111,224,.75),0 1px 0 rgba(255,255,255,.3) inset}
+.shareBtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#12233a;color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:999px;z-index:70;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="hd">
@@ -55,6 +62,7 @@
   </div>
 </section>
 
+<div class="sharerow"><button class="shareBtn" id="shareBtn">Share this calculator</button></div>
 <div class="ad tall" data-ad>Advertisement space</div>
 
 <button class="repbtn" id="repBtn">Report — the maths &amp; FAQs</button>
@@ -133,6 +141,19 @@ document.getElementById('repBtn').onclick=function(){
   };
   var c=document.getElementById('calcBtn');
   if(c) c.onclick=function(){ fire(); };
+})();
+</script>
+<script>
+/* Share button: native share first, then clipboard, then a plain prompt */
+(function(){
+  var b=document.getElementById('shareBtn'); if(!b) return;
+  var url=location.origin+location.pathname, ttl=document.title;
+  function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2200);}
+  b.onclick=function(){
+    if(navigator.share){navigator.share({title:ttl,url:url}).catch(function(){});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Link copied \u2014 paste it to a friend');}).catch(function(){window.prompt('Copy this link:',url);});return;}
+    window.prompt('Copy this link:',url);
+  };
 })();
 </script>
 </body>
